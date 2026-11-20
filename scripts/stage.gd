@@ -179,7 +179,7 @@ func _ready() -> void:
 	hud.show_title(chart.title)
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
-	pause_menu.retry_requested.connect(func() -> void: get_tree().reload_current_scene())
+	pause_menu.retry_requested.connect(func() -> void: Game.goto(Game.STAGE_SCENE))
 	pause_menu.quit_requested.connect(func() -> void: Game.goto(Game.MENU_SCENE))
 
 	_vox = AudioStreamPlayer.new()
@@ -501,7 +501,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		State.RESULTS:
 			if _is_game_button(event):
 				if _failed:
-					get_tree().reload_current_scene()
+					Game.goto(Game.STAGE_SCENE)
 				else:
 					Game.advance()
 		State.PLAYING:

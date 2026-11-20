@@ -34,6 +34,7 @@ var tips_seen: Array[String] = []
 var cutscene_data: Dictionary = {}
 var _queue: Array = []
 var _music: AudioStreamPlayer
+var _wipe: PaperWipe
 var _music_loops := 0
 var _music_last := 0.0
 
@@ -45,6 +46,8 @@ func _ready() -> void:
 	_music.volume_db = -3.0
 	_music.bus = "Music"
 	add_child(_music)
+	_wipe = PaperWipe.new()
+	add_child(_wipe)
 
 
 ## Music (song stems, vocals, menu music) and Effects (hit sounds, UI blips,
@@ -99,8 +102,12 @@ func advance() -> void:
 		goto(STAGE_SCENE)
 
 
+## Changes scene behind a paper wipe.
 func goto(scene: String) -> void:
-	get_tree().change_scene_to_file.call_deferred(scene)
+	if _wipe == null or _is_tool_run():
+		get_tree().change_scene_to_file.call_deferred(scene)
+		return
+	_wipe.to_scene(scene)
 
 
 func open_calibration() -> void:
