@@ -29,3 +29,12 @@ func _enter_tree() -> void:
 			jev.button_index = btn
 			jev.device = -1
 			InputMap.action_add_event(action, jev)
+	# Godot's built-in menu actions are keyboard-only for confirm/back:
+	# give them the controller's A / Start (confirm) and B / Back (back).
+	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_accept", JOY_BUTTON_START],
+			["ui_cancel", JOY_BUTTON_B], ["ui_cancel", JOY_BUTTON_BACK]]:
+		var ev := InputEventJoypadButton.new()
+		ev.button_index = pair[1]
+		ev.device = -1
+		if not InputMap.action_has_event(pair[0], ev):
+			InputMap.action_add_event(pair[0], ev)

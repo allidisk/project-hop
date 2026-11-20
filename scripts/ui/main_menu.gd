@@ -229,7 +229,7 @@ func _build_ui() -> void:
 	_layout_cards()
 
 	_help = Label.new()
-	_help.text = "◀ ▲ ▼ ▶  choose      Enter / A  select"
+	_help.text = "◀ ▲ ▼ ▶  choose      A / Enter  select"
 	_help.add_theme_font_size_override("font_size", 28)
 	_help.add_theme_color_override("font_color", Color(PAPER, 0.85))
 	_help.add_theme_color_override("font_outline_color", INK)

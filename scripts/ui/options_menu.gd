@@ -83,7 +83,7 @@ func _ready() -> void:
 		_cards.append(card)
 		_labels.append(l)
 	var help := Label.new()
-	help.text = "▲ ▼  choose      ◀ ▶  change      Esc / B  back"
+	help.text = "▲ ▼  choose      ◀ ▶  change      A / Enter  select      B / Esc  back"
 	help.add_theme_font_size_override("font_size", 26)
 	help.add_theme_color_override("font_color", Color(PAPER, 0.85))
 	help.add_theme_color_override("font_outline_color", INK)

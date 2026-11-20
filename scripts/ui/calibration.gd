@@ -107,14 +107,14 @@ func _refresh() -> void:
 	match mode:
 		Mode.IDLE:
 			_info.text = "Tap any button along with the beat, %d times. Listen to the kick and snare rather than watching the screen.\n\nCurrent offset: %s" % [TAPS, _offset_text(Game.input_offset_ms)]
-			_status.text = "▼  start the test      ◀  −5 ms      ▶  +5 ms      ▲  reset to 0      Esc / Back  save & exit"
+			_status.text = "A / Enter  start the test      ◀ ▶  −5 / +5 ms      Y / W  reset to 0      B / Esc  save & exit"
 		Mode.RUNNING:
 			var n := taps.size()
 			_info.text = "Listen..." if _beat_at(_clock()) < _start_beat + COUNT_IN else "Tap along!  %d / %d" % [n, TAPS]
 			_status.text = ""
 		Mode.DONE:
 			_info.text = "Done! New offset: %s\nIt's saved, and every song uses it." % _offset_text(Game.input_offset_ms)
-			_status.text = "▼  test again      ◀  −5 ms      ▶  +5 ms      ▲  reset to 0      Esc / Back  exit"
+			_status.text = "A / Enter  test again      ◀ ▶  −5 / +5 ms      Y / W  reset to 0      B / Esc  exit"
 	_scale.queue_redraw()
 
 
@@ -144,11 +144,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("start"):
 			_tap()
 		return
-	if event.is_action_pressed("btn_south") or event.is_action_pressed("start"):
+	# menu controls (B / Esc back, A start, D-pad or arrows to nudge, Y reset)
+	if event.is_action_pressed("ui_cancel"):
+		Game.save_settings()
+		Game.goto(Game.OPTIONS_SCENE)
+	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("btn_south"):
 		_begin()
-	elif event.is_action_pressed("btn_west"):
+	elif event.is_action_pressed("ui_left"):
 		_nudge(-5.0)
-	elif event.is_action_pressed("btn_east"):
+	elif event.is_action_pressed("ui_right"):
 		_nudge(5.0)
 	elif event.is_action_pressed("btn_north"):
 		Game.input_offset_ms = 0.0
