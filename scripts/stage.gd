@@ -404,6 +404,8 @@ func _finish(failed := false) -> void:
 	_join = {}
 	hud.set_subtitle("")
 	hud.show_results(judge, failed, ReportCard.compute(judge, chart, level, failed))
+	if not failed:
+		_play_results_jingle()
 	_cut_to("two", 0.8)
 	_performer = null
 	if failed:
@@ -824,3 +826,20 @@ func _tips(b: float) -> void:
 	if judge.is_dope() and Game.first_time_tip("dope"):
 		Game.first_time_tip("freestyle")  # found it on their own: no need to explain freestyle
 		hud.show_tip("DOPE! Binn's stepping aside: the whole line is yours.\nAny buttons, just keep it on the beat!", 5.0)
+
+
+## The results jingle (assets/mus/results.ogg), once, as the report card comes in.
+## A level can use its own with "audio": {"results": "..."}.
+const RESULTS_JINGLE := "res://assets/mus/results.ogg"
+
+
+func _play_results_jingle() -> void:
+	var path := level.audio_path("results")
+	var s := AssetLoader.audio(path if not path.is_empty() else RESULTS_JINGLE)
+	if s == null:
+		return
+	var ap := AudioStreamPlayer.new()
+	ap.bus = "Music"
+	ap.stream = s
+	add_child(ap)
+	ap.play()
