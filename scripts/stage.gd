@@ -576,6 +576,14 @@ func _start_voice(v: Array, start_time: float, late: float, pitch: float, aligne
 		_join.src_end = v[1] + v[2]
 		return
 	late = clampf(late, 0.0, v[2])
+	# One voice at a time: whatever Hop is still singing fades out fast
+	# (VOX_FADE) as the new sound starts, so he never talks over himself.
+	var cut := conductor.now() + VOX_FADE
+	for old: Dictionary in _voices:
+		if old.stop > cut:
+			old.stop = cut
+		if is_same(old, _join):
+			_join = {}
 	var id := _vox_pb.play_stream(v[0], v[1] + late * pitch, 0.0, pitch)
 	if id == AudioStreamPlaybackPolyphonic.INVALID_ID:
 		return
