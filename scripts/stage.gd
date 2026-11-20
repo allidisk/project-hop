@@ -642,13 +642,22 @@ func _on_judged(note: Chart.Note, grade: String, _delta: float) -> void:
 
 func _on_freestyled(btn: String, on_beat: bool) -> void:
 	hud.bar.add_mark((conductor.now() - conductor.input_latency_sec) / conductor.sec_per_beat(), on_beat)
-	# Pool: the button's freestyle clips if any, else slices of the take that
-	# were charted on this button (any button as a last resort).
+	# Pool: the current line's cleaning move's words (level "freestyle_acts"),
+	# else the button's freestyle clips, else slices of the take charted on
+	# this button (any button as a last resort).
 	var pool: Array = []
-	for cn: Variant in level.freestyle_pool(btn):
+	var key := btn
+	var act := _current_act()
+	var names: Array = level.data.get("freestyle_acts", {}).get(act, []) if not act.is_empty() else []
+	if names.is_empty():
+		names = level.freestyle_pool(btn)
+	else:
+		key = "act:" + act
+	for cn: Variant in names:
 		var c := level.clip(str(cn))
 		if c != null:
-			pool.append([c, 0.0, c.get_length()])
+			# clips are cut a hair ahead of the word, like the take: start them early
+			pool.append([c, 0.0, c.get_length(), level.vocal_preroll()])
 	if pool.is_empty() and _verse != null:
 		for n in _player_notes:
 			if n.button == btn and n.clip.is_empty():
@@ -657,15 +666,17 @@ func _on_freestyled(btn: String, on_beat: bool) -> void:
 			for n in _player_notes:
 				pool.append(_vocal_for(n))
 	if not pool.is_empty():
-		var i: int = _fs_next.get(btn, 0)
-		_fs_next[btn] = i + 1
+		var i: int = _fs_next.get(key, 0)
+		_fs_next[key] = i + 1
 		# land the riff on the 8th (or 16th) it was played against
 		var now_t := conductor.now() - conductor.input_latency_sec
 		var spb := conductor.sec_per_beat()
 		var target := roundf(now_t / (spb * 0.5)) * spb * 0.5
 		if absf(now_t - target) > Judge.FREESTYLE_WINDOW:
 			target = roundf(now_t / (spb * 0.25)) * spb * 0.25
-		_sing(pool[i % pool.size()], target, on_beat)
+		var v: Array = pool[i % pool.size()]
+		_sing(v.slice(0, 3), target - (float(v[3]) if v.size() > 3 else 0.0), on_beat)
+		_last_freestyle = v[0]
 	if on_beat:
 		hud.popup("FREESTYLE!", Judge.RANK_COLORS[Judge.Rank.DOPE])
 
@@ -844,3 +855,20 @@ func _play_results_jingle(failed: bool) -> void:
 	ap.stream = s
 	add_child(ap)
 	ap.play()
+
+
+var _last_freestyle: AudioStream  ## the clip the last freestyle press sang (for tests/logs)
+
+
+## The cleaning move of the line being played right now ("" if none).
+func _current_act() -> String:
+	var p := judge.current_phrase()
+	if p == null:
+		return ""
+	for n in p.player:
+		if not n.act.is_empty():
+			return n.act
+	for n in p.teacher:
+		if not n.act.is_empty():
+			return n.act
+	return ""

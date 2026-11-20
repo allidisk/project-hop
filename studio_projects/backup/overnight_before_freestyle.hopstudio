@@ -1,0 +1,2581 @@
+{
+	"audio": {
+		"instrumental": "C:/Users/Jojo/Documents/project-hop/assets/mus/stage1/inst.ogg",
+		"instrumental_bad": "C:/Users/Jojo/Documents/project-hop/assets/mus/stage1/instbad.ogg",
+		"instrumental_terrible": "C:/Users/Jojo/Documents/project-hop/assets/mus/stage1/instterrible.ogg",
+		"player_full": "C:/Users/Jojo/Documents/project-hop/assets/mus/stage1/hopfull.ogg",
+		"teacher": "C:/Users/Jojo/Documents/project-hop/assets/mus/stage1/teacher.ogg"
+	},
+	"beats_per_bar": 4.0,
+	"bpm": 110.0,
+	"characters": {
+		"binn": {
+			"color": "#3f5a91",
+			"cps": 38.0,
+			"name": "Binn",
+			"placeholder": {
+				"outfit": "#3f5a91",
+				"skin": "#4a4a4a"
+			},
+			"portraits": {},
+			"rig": "binn",
+			"side": "left",
+			"voice": {
+				"blip_every": 2.0,
+				"clips": {},
+				"length": 0.07,
+				"overlap": 2.0,
+				"pitch": 290.0,
+				"variance": 0.09
+			}
+		},
+		"hop": {
+			"color": "#4fa3e8",
+			"cps": 42.0,
+			"name": "Hop",
+			"placeholder": {
+				"outfit": "#4fa3e8",
+				"skin": "#f2c08a"
+			},
+			"portraits": {},
+			"rig": "hop",
+			"side": "right",
+			"voice": {
+				"blip_every": 2.0,
+				"clips": {
+					"a": "C:/Users/Jojo/Documents/project-hop/assets/sfx/dialogue/hop/a.ogg",
+					"e": "C:/Users/Jojo/Documents/project-hop/assets/sfx/dialogue/hop/e.ogg",
+					"i": "C:/Users/Jojo/Documents/project-hop/assets/sfx/dialogue/hop/i.ogg",
+					"o": "C:/Users/Jojo/Documents/project-hop/assets/sfx/dialogue/hop/o.ogg",
+					"u": "C:/Users/Jojo/Documents/project-hop/assets/sfx/dialogue/hop/oo.ogg"
+				},
+				"length": 0.08,
+				"overlap": 2.0,
+				"pitch": 185.0,
+				"variance": 0.07
+			}
+		}
+	},
+	"chart": {
+		"phrases": [
+			{
+				"length": 18.0,
+				"notes": [],
+				"response": [],
+				"solo": true,
+				"start": 2.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"text": "Sweep!"
+					}
+				],
+				"response": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"clip": "",
+						"text": "Sweep"
+					}
+				],
+				"start": 20.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Mop!"
+					}
+				],
+				"response": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Mop"
+					}
+				],
+				"start": 24.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"text": "Wipe!"
+					}
+				],
+				"response": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"clip": "",
+						"text": "Wipe"
+					}
+				],
+				"start": 28.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Dry!"
+					}
+				],
+				"response": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Dry"
+					}
+				],
+				"start": 32.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"text": "Sweep!"
+					}
+				],
+				"response": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"clip": "",
+						"text": "Sweep"
+					}
+				],
+				"start": 36.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"text": "Wipe!"
+					}
+				],
+				"response": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"clip": "",
+						"text": "Wipe"
+					}
+				],
+				"start": 40.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Mop!"
+					}
+				],
+				"response": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Mop"
+					}
+				],
+				"start": 44.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Dry!"
+					}
+				],
+				"response": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Dry"
+					}
+				],
+				"start": 48.0
+			},
+			{
+				"length": 16.0,
+				"notes": [],
+				"response": [],
+				"solo": true,
+				"start": 52.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"text": "glass!"
+					}
+				],
+				"response": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"clip": "",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"clip": "",
+						"text": "glass"
+					}
+				],
+				"start": 68.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"text": "trash!"
+					}
+				],
+				"response": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"clip": "",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"clip": "",
+						"text": "trash"
+					}
+				],
+				"start": 72.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "east",
+						"text": "books!"
+					}
+				],
+				"response": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "east",
+						"clip": "",
+						"text": "books"
+					}
+				],
+				"start": 76.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "west",
+						"text": "back!"
+					}
+				],
+				"response": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "west",
+						"clip": "",
+						"text": "back"
+					}
+				],
+				"start": 80.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"text": "glass!"
+					}
+				],
+				"response": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"clip": "",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"clip": "",
+						"text": "glass"
+					}
+				],
+				"start": 84.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "west",
+						"text": "back!"
+					}
+				],
+				"response": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "west",
+						"clip": "",
+						"text": "back"
+					}
+				],
+				"start": 88.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "east",
+						"text": "books!"
+					}
+				],
+				"response": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "east",
+						"clip": "",
+						"text": "books"
+					}
+				],
+				"start": 92.0
+			},
+			{
+				"length": 2.0,
+				"notes": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"text": "trash!"
+					}
+				],
+				"response": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"clip": "",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"clip": "",
+						"text": "trash"
+					}
+				],
+				"start": 96.0
+			},
+			{
+				"length": 16.0,
+				"notes": [],
+				"response": [],
+				"solo": true,
+				"start": 100.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"text": "Sweep"
+					},
+					{
+						"act": "sweep",
+						"b": 0.5,
+						"btn": "south",
+						"text": "that"
+					},
+					{
+						"act": "sweep",
+						"b": 1.0,
+						"btn": "north",
+						"text": "dust"
+					},
+					{
+						"act": "sweep",
+						"b": 1.5,
+						"btn": "south",
+						"text": "up"
+					},
+					{
+						"act": "sweep",
+						"b": 2.0,
+						"btn": "east",
+						"text": "into the"
+					},
+					{
+						"act": "sweep",
+						"b": 2.75,
+						"btn": "west",
+						"text": "pan"
+					}
+				],
+				"response": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"clip": "",
+						"text": "Sweep"
+					},
+					{
+						"act": "sweep",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "sweep",
+						"b": 1.0,
+						"btn": "north",
+						"clip": "",
+						"text": "dust"
+					},
+					{
+						"act": "sweep",
+						"b": 1.5,
+						"btn": "south",
+						"clip": "",
+						"text": "up"
+					},
+					{
+						"act": "sweep",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "in the"
+					},
+					{
+						"act": "sweep",
+						"b": 2.75,
+						"btn": "west",
+						"clip": "",
+						"text": "pan"
+					}
+				],
+				"start": 116.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Mop"
+					},
+					{
+						"act": "mop",
+						"b": 0.5,
+						"btn": "north",
+						"text": "that"
+					},
+					{
+						"act": "mop",
+						"b": 1.0,
+						"btn": "south",
+						"text": "floor"
+					},
+					{
+						"act": "mop",
+						"b": 1.5,
+						"btn": "l",
+						"text": "all"
+					},
+					{
+						"act": "mop",
+						"b": 2.0,
+						"btn": "r",
+						"text": "spick"
+					},
+					{
+						"act": "mop",
+						"b": 2.75,
+						"btn": "r",
+						"text": "span"
+					}
+				],
+				"response": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Mop"
+					},
+					{
+						"act": "mop",
+						"b": 0.5,
+						"btn": "north",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "mop",
+						"b": 1.0,
+						"btn": "south",
+						"clip": "",
+						"text": "floor"
+					},
+					{
+						"act": "mop",
+						"b": 1.5,
+						"btn": "l",
+						"clip": "",
+						"text": "all"
+					},
+					{
+						"act": "mop",
+						"b": 2.0,
+						"btn": "r",
+						"clip": "",
+						"text": "spick"
+					},
+					{
+						"act": "mop",
+						"b": 2.75,
+						"btn": "r",
+						"clip": "",
+						"text": "span"
+					}
+				],
+				"start": 124.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"text": "Wipe"
+					},
+					{
+						"act": "wipe",
+						"b": 0.5,
+						"btn": "south",
+						"text": "that"
+					},
+					{
+						"act": "wipe",
+						"b": 1.0,
+						"btn": "east",
+						"text": "table"
+					},
+					{
+						"act": "wipe",
+						"b": 1.5,
+						"btn": "north",
+						"text": "with"
+					},
+					{
+						"act": "wipe",
+						"b": 2.0,
+						"btn": "south",
+						"text": "both"
+					},
+					{
+						"act": "wipe",
+						"b": 2.75,
+						"btn": "west",
+						"text": "hands"
+					}
+				],
+				"response": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"clip": "",
+						"text": "Wipe"
+					},
+					{
+						"act": "wipe",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "wipe",
+						"b": 1.0,
+						"btn": "east",
+						"clip": "",
+						"text": "table"
+					},
+					{
+						"act": "wipe",
+						"b": 1.5,
+						"btn": "north",
+						"clip": "",
+						"text": "with"
+					},
+					{
+						"act": "wipe",
+						"b": 2.0,
+						"btn": "south",
+						"clip": "",
+						"text": "both"
+					},
+					{
+						"act": "wipe",
+						"b": 2.75,
+						"btn": "west",
+						"clip": "",
+						"text": "hands"
+					}
+				],
+				"start": 132.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Dry"
+					},
+					{
+						"act": "dry",
+						"b": 0.5,
+						"btn": "south",
+						"text": "them"
+					},
+					{
+						"act": "dry",
+						"b": 1.0,
+						"btn": "north",
+						"text": "down"
+					},
+					{
+						"act": "dry",
+						"b": 1.5,
+						"btn": "r",
+						"text": "then"
+					},
+					{
+						"act": "dry",
+						"b": 2.0,
+						"btn": "west",
+						"text": "do"
+					},
+					{
+						"act": "dry",
+						"b": 2.6667,
+						"btn": "west",
+						"text": "again"
+					}
+				],
+				"response": [
+					{
+						"act": "dry",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Dry"
+					},
+					{
+						"act": "dry",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "them"
+					},
+					{
+						"act": "dry",
+						"b": 1.0,
+						"btn": "north",
+						"clip": "",
+						"text": "down"
+					},
+					{
+						"act": "dry",
+						"b": 1.5,
+						"btn": "r",
+						"clip": "",
+						"text": "then"
+					},
+					{
+						"act": "dry",
+						"b": 2.0,
+						"btn": "west",
+						"clip": "",
+						"text": "do"
+					},
+					{
+						"act": "dry",
+						"b": 2.6667,
+						"btn": "west",
+						"clip": "",
+						"text": "again"
+					}
+				],
+				"start": 140.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"text": "Sweep"
+					},
+					{
+						"act": "sweep",
+						"b": 0.5,
+						"btn": "south",
+						"text": "that"
+					},
+					{
+						"act": "sweep",
+						"b": 1.0,
+						"btn": "west",
+						"text": "dust"
+					},
+					{
+						"act": "sweep",
+						"b": 1.5,
+						"btn": "north",
+						"text": "up"
+					},
+					{
+						"act": "sweep",
+						"b": 2.0,
+						"btn": "east",
+						"text": "into"
+					},
+					{
+						"act": "sweep",
+						"b": 2.6667,
+						"btn": "east",
+						"text": "pan"
+					}
+				],
+				"response": [
+					{
+						"act": "sweep",
+						"b": 0.0,
+						"btn": "west",
+						"clip": "",
+						"text": "Sweep"
+					},
+					{
+						"act": "sweep",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "sweep",
+						"b": 1.0,
+						"btn": "west",
+						"clip": "",
+						"text": "dust"
+					},
+					{
+						"act": "sweep",
+						"b": 1.5,
+						"btn": "north",
+						"clip": "",
+						"text": "up"
+					},
+					{
+						"act": "sweep",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "into"
+					},
+					{
+						"act": "sweep",
+						"b": 2.6667,
+						"btn": "east",
+						"clip": "",
+						"text": "pan"
+					}
+				],
+				"start": 148.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"text": "Wipe"
+					},
+					{
+						"act": "wipe",
+						"b": 0.5,
+						"btn": "south",
+						"text": "that"
+					},
+					{
+						"act": "wipe",
+						"b": 1.0,
+						"btn": "south",
+						"text": "table"
+					},
+					{
+						"act": "wipe",
+						"b": 1.5,
+						"btn": "north",
+						"text": "with"
+					},
+					{
+						"act": "wipe",
+						"b": 2.0,
+						"btn": "l",
+						"text": "both"
+					},
+					{
+						"act": "wipe",
+						"b": 2.6667,
+						"btn": "r",
+						"text": "hands"
+					}
+				],
+				"response": [
+					{
+						"act": "wipe",
+						"b": 0.0,
+						"btn": "east",
+						"clip": "",
+						"text": "Wipe"
+					},
+					{
+						"act": "wipe",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "wipe",
+						"b": 1.0,
+						"btn": "south",
+						"clip": "",
+						"text": "table"
+					},
+					{
+						"act": "wipe",
+						"b": 1.5,
+						"btn": "north",
+						"clip": "",
+						"text": "with"
+					},
+					{
+						"act": "wipe",
+						"b": 2.0,
+						"btn": "l",
+						"clip": "",
+						"text": "both"
+					},
+					{
+						"act": "wipe",
+						"b": 2.6667,
+						"btn": "r",
+						"clip": "",
+						"text": "hands"
+					}
+				],
+				"start": 156.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Mop"
+					},
+					{
+						"act": "mop",
+						"b": 0.5,
+						"btn": "north",
+						"text": "that"
+					},
+					{
+						"act": "mop",
+						"b": 1.0,
+						"btn": "east",
+						"text": "floor"
+					},
+					{
+						"act": "mop",
+						"b": 1.5,
+						"btn": "south",
+						"text": "all"
+					},
+					{
+						"act": "mop",
+						"b": 2.0,
+						"btn": "west",
+						"text": "spick"
+					},
+					{
+						"act": "mop",
+						"b": 2.75,
+						"btn": "north",
+						"text": "span"
+					}
+				],
+				"response": [
+					{
+						"act": "mop",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Mop"
+					},
+					{
+						"act": "mop",
+						"b": 0.5,
+						"btn": "north",
+						"clip": "",
+						"text": "that"
+					},
+					{
+						"act": "mop",
+						"b": 1.0,
+						"btn": "east",
+						"clip": "",
+						"text": "floor"
+					},
+					{
+						"act": "mop",
+						"b": 1.5,
+						"btn": "south",
+						"clip": "",
+						"text": "all"
+					},
+					{
+						"act": "mop",
+						"b": 2.0,
+						"btn": "west",
+						"clip": "",
+						"text": "spick"
+					},
+					{
+						"act": "mop",
+						"b": 2.75,
+						"btn": "north",
+						"clip": "",
+						"text": "span"
+					}
+				],
+				"start": 164.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "cheer",
+						"b": 0.0,
+						"btn": "r",
+						"text": "Now"
+					},
+					{
+						"act": "cheer",
+						"b": 0.5,
+						"btn": "r",
+						"text": "good"
+					},
+					{
+						"act": "cheer",
+						"b": 1.0,
+						"btn": "l",
+						"text": "job"
+					},
+					{
+						"act": "cheer",
+						"b": 1.5,
+						"btn": "south",
+						"text": "you've"
+					},
+					{
+						"act": "cheer",
+						"b": 2.0,
+						"btn": "east",
+						"text": "done it"
+					},
+					{
+						"act": "cheer",
+						"b": 2.75,
+						"btn": "l",
+						"text": "again"
+					}
+				],
+				"response": [
+					{
+						"act": "cheer",
+						"b": 0.0,
+						"btn": "r",
+						"clip": "",
+						"text": "Good"
+					},
+					{
+						"act": "cheer",
+						"b": 0.5,
+						"btn": "r",
+						"clip": "",
+						"text": "job"
+					},
+					{
+						"act": "cheer",
+						"b": 1.0,
+						"btn": "l",
+						"clip": "",
+						"text": "me!"
+					},
+					{
+						"act": "cheer",
+						"b": 1.5,
+						"btn": "south",
+						"clip": "",
+						"text": "I"
+					},
+					{
+						"act": "cheer",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "did it"
+					},
+					{
+						"act": "cheer",
+						"b": 2.75,
+						"btn": "l",
+						"clip": "",
+						"text": "again"
+					}
+				],
+				"start": 172.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 0.5,
+						"btn": "l",
+						"text": "that"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"text": "glass"
+					},
+					{
+						"act": "spray",
+						"b": 1.5,
+						"btn": "south",
+						"text": "and"
+					},
+					{
+						"act": "spray",
+						"b": 2.0,
+						"btn": "east",
+						"text": "don't"
+					},
+					{
+						"act": "spray",
+						"b": 2.75,
+						"btn": "east",
+						"text": "streaks"
+					}
+				],
+				"response": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"clip": "",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 0.5,
+						"btn": "l",
+						"clip": "",
+						"text": "the"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"clip": "",
+						"text": "glass"
+					},
+					{
+						"act": "spray",
+						"b": 1.5,
+						"btn": "south",
+						"clip": "",
+						"text": "and"
+					},
+					{
+						"act": "spray",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "don't"
+					},
+					{
+						"act": "spray",
+						"b": 2.75,
+						"btn": "east",
+						"clip": "",
+						"text": "streaks"
+					}
+				],
+				"start": 180.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 0.5,
+						"btn": "r",
+						"text": "that"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"text": "trash"
+					},
+					{
+						"act": "bag",
+						"b": 1.5,
+						"btn": "north",
+						"text": "all"
+					},
+					{
+						"act": "bag",
+						"b": 2.0,
+						"btn": "south",
+						"text": "nice"
+					},
+					{
+						"act": "bag",
+						"b": 2.75,
+						"btn": "south",
+						"text": "neat"
+					}
+				],
+				"response": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"clip": "",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 0.5,
+						"btn": "r",
+						"clip": "",
+						"text": "the"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"clip": "",
+						"text": "trash"
+					},
+					{
+						"act": "bag",
+						"b": 1.5,
+						"btn": "north",
+						"clip": "",
+						"text": "all"
+					},
+					{
+						"act": "bag",
+						"b": 2.0,
+						"btn": "south",
+						"clip": "",
+						"text": "nice"
+					},
+					{
+						"act": "bag",
+						"b": 2.75,
+						"btn": "south",
+						"clip": "",
+						"text": "neat"
+					}
+				],
+				"start": 188.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 0.5,
+						"btn": "south",
+						"text": "those"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "north",
+						"text": "books"
+					},
+					{
+						"act": "sort",
+						"b": 1.5,
+						"btn": "east",
+						"text": "alpha-"
+					},
+					{
+						"act": "sort",
+						"b": 2.0,
+						"btn": "west",
+						"text": "-betic-"
+					},
+					{
+						"act": "sort",
+						"b": 2.75,
+						"btn": "east",
+						"text": "-ally"
+					}
+				],
+				"response": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "these"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "north",
+						"clip": "",
+						"text": "books"
+					},
+					{
+						"act": "sort",
+						"b": 1.5,
+						"btn": "east",
+						"clip": "",
+						"text": "alpha-"
+					},
+					{
+						"act": "sort",
+						"b": 2.0,
+						"btn": "west",
+						"clip": "",
+						"text": "-betic-"
+					},
+					{
+						"act": "sort",
+						"b": 2.75,
+						"btn": "east",
+						"clip": "",
+						"text": "-ally"
+					}
+				],
+				"start": 196.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 0.5,
+						"btn": "north",
+						"text": "those"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "south",
+						"text": "back"
+					},
+					{
+						"act": "wax",
+						"b": 1.5,
+						"btn": "west",
+						"text": "floors"
+					},
+					{
+						"act": "wax",
+						"b": 2.0,
+						"btn": "north",
+						"text": "defi-"
+					},
+					{
+						"act": "wax",
+						"b": 2.75,
+						"btn": "west",
+						"text": "definitely"
+					}
+				],
+				"response": [
+					{
+						"act": "wax",
+						"b": -0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "I'll"
+					},
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 0.5,
+						"btn": "north",
+						"clip": "",
+						"text": "those"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "south",
+						"clip": "",
+						"text": "back"
+					},
+					{
+						"act": "wax",
+						"b": 1.5,
+						"btn": "west",
+						"clip": "",
+						"text": "floors"
+					},
+					{
+						"act": "wax",
+						"b": 2.0,
+						"btn": "north",
+						"clip": "",
+						"text": "defi-"
+					},
+					{
+						"act": "wax",
+						"b": 2.75,
+						"btn": "west",
+						"clip": "",
+						"text": "definitely"
+					}
+				],
+				"start": 204.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 0.5,
+						"btn": "l",
+						"text": "that"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"text": "glass"
+					},
+					{
+						"act": "spray",
+						"b": 1.5,
+						"btn": "south",
+						"text": "and"
+					},
+					{
+						"act": "spray",
+						"b": 2.0,
+						"btn": "east",
+						"text": "don't"
+					},
+					{
+						"act": "spray",
+						"b": 2.75,
+						"btn": "east",
+						"text": "streaks"
+					}
+				],
+				"response": [
+					{
+						"act": "spray",
+						"b": 0.0,
+						"btn": "r",
+						"clip": "",
+						"text": "Spray"
+					},
+					{
+						"act": "spray",
+						"b": 0.5,
+						"btn": "l",
+						"clip": "",
+						"text": "the"
+					},
+					{
+						"act": "spray",
+						"b": 1.0,
+						"btn": "r",
+						"clip": "",
+						"text": "glass"
+					},
+					{
+						"act": "spray",
+						"b": 1.5,
+						"btn": "south",
+						"clip": "",
+						"text": "and"
+					},
+					{
+						"act": "spray",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "don't"
+					},
+					{
+						"act": "spray",
+						"b": 2.75,
+						"btn": "east",
+						"clip": "",
+						"text": "streaks"
+					}
+				],
+				"start": 212.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 0.5,
+						"btn": "south",
+						"text": "those"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "north",
+						"text": "books"
+					},
+					{
+						"act": "sort",
+						"b": 1.5,
+						"btn": "east",
+						"text": "alpha-"
+					},
+					{
+						"act": "sort",
+						"b": 2.0,
+						"btn": "west",
+						"text": "-bet-"
+					},
+					{
+						"act": "sort",
+						"b": 2.75,
+						"btn": "east",
+						"text": "-betically"
+					}
+				],
+				"response": [
+					{
+						"act": "sort",
+						"b": 0.0,
+						"btn": "north",
+						"clip": "",
+						"text": "Sort"
+					},
+					{
+						"act": "sort",
+						"b": 0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "these"
+					},
+					{
+						"act": "sort",
+						"b": 1.0,
+						"btn": "north",
+						"clip": "",
+						"text": "books"
+					},
+					{
+						"act": "sort",
+						"b": 1.5,
+						"btn": "east",
+						"clip": "",
+						"text": "alpha-"
+					},
+					{
+						"act": "sort",
+						"b": 2.0,
+						"btn": "west",
+						"clip": "",
+						"text": "-bet-"
+					},
+					{
+						"act": "sort",
+						"b": 2.75,
+						"btn": "east",
+						"clip": "",
+						"text": "-betically"
+					}
+				],
+				"start": 220.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 0.5,
+						"btn": "north",
+						"text": "those"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "south",
+						"text": "back"
+					},
+					{
+						"act": "wax",
+						"b": 1.5,
+						"btn": "west",
+						"text": "floors"
+					},
+					{
+						"act": "wax",
+						"b": 2.0,
+						"btn": "east",
+						"text": "defi-"
+					},
+					{
+						"act": "wax",
+						"b": 2.75,
+						"btn": "west",
+						"text": "definitely"
+					}
+				],
+				"response": [
+					{
+						"act": "wax",
+						"b": -0.5,
+						"btn": "south",
+						"clip": "",
+						"text": "I'll"
+					},
+					{
+						"act": "wax",
+						"b": 0.0,
+						"btn": "south",
+						"clip": "",
+						"text": "Wax"
+					},
+					{
+						"act": "wax",
+						"b": 0.5,
+						"btn": "north",
+						"clip": "",
+						"text": "those"
+					},
+					{
+						"act": "wax",
+						"b": 1.0,
+						"btn": "south",
+						"clip": "",
+						"text": "back"
+					},
+					{
+						"act": "wax",
+						"b": 1.5,
+						"btn": "west",
+						"clip": "",
+						"text": "floors"
+					},
+					{
+						"act": "wax",
+						"b": 2.0,
+						"btn": "east",
+						"clip": "",
+						"text": "defi-"
+					},
+					{
+						"act": "wax",
+						"b": 2.75,
+						"btn": "west",
+						"clip": "",
+						"text": "definitely"
+					}
+				],
+				"start": 228.0
+			},
+			{
+				"length": 4.0,
+				"notes": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 0.5,
+						"btn": "r",
+						"text": "our"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"text": "trash"
+					},
+					{
+						"act": "bag",
+						"b": 1.5,
+						"btn": "east",
+						"text": "all"
+					},
+					{
+						"act": "bag",
+						"b": 2.0,
+						"btn": "south",
+						"text": "nice"
+					},
+					{
+						"act": "bag",
+						"b": 2.75,
+						"btn": "south",
+						"text": "neat!"
+					}
+				],
+				"response": [
+					{
+						"act": "bag",
+						"b": 0.0,
+						"btn": "l",
+						"clip": "",
+						"text": "Bag"
+					},
+					{
+						"act": "bag",
+						"b": 0.5,
+						"btn": "r",
+						"clip": "",
+						"text": "this"
+					},
+					{
+						"act": "bag",
+						"b": 1.0,
+						"btn": "l",
+						"clip": "",
+						"text": "trash"
+					},
+					{
+						"act": "bag",
+						"b": 1.5,
+						"btn": "east",
+						"clip": "",
+						"text": "all"
+					},
+					{
+						"act": "bag",
+						"b": 2.0,
+						"btn": "south",
+						"clip": "",
+						"text": "nice"
+					},
+					{
+						"act": "bag",
+						"b": 2.75,
+						"btn": "south",
+						"clip": "",
+						"text": "neat!"
+					}
+				],
+				"start": 236.0
+			},
+			{
+				"length": 9.25,
+				"notes": [
+					{
+						"act": "cheer",
+						"b": 1.5,
+						"btn": "r",
+						"text": ""
+					},
+					{
+						"act": "point",
+						"b": 5.0,
+						"btn": "north",
+						"text": ""
+					}
+				],
+				"response": [],
+				"solo": true,
+				"start": 244.0
+			}
+		],
+		"sections": [
+			{
+				"b": 18.0,
+				"title": "Lesson 1"
+			},
+			{
+				"b": 66.0,
+				"title": "Lesson 2"
+			},
+			{
+				"b": 114.0,
+				"title": "Lesson 3"
+			}
+		],
+		"subtitles": [
+			{
+				"b": 3.5,
+				"len": 4.0,
+				"text": "Alright, alright, let's get down to flow",
+				"who": "teacher"
+			},
+			{
+				"b": 7.5,
+				"len": 4.0,
+				"text": "Sun down, moon out, so we rock and roll",
+				"who": "teacher"
+			},
+			{
+				"b": 11.5,
+				"len": 4.0,
+				"text": "We got eight more hours, so grab a hold",
+				"who": "teacher"
+			},
+			{
+				"b": 15.5,
+				"len": 4.0,
+				"text": "Of that broom and pan, cause here we go",
+				"who": "teacher"
+			},
+			{
+				"b": 20.0,
+				"len": 2.0,
+				"text": "Sweep",
+				"who": "teacher"
+			},
+			{
+				"b": 22.0,
+				"len": 2.0,
+				"text": "Sweep",
+				"who": "player"
+			},
+			{
+				"b": 24.0,
+				"len": 2.0,
+				"text": "Mop",
+				"who": "teacher"
+			},
+			{
+				"b": 26.0,
+				"len": 2.0,
+				"text": "Mop",
+				"who": "player"
+			},
+			{
+				"b": 28.0,
+				"len": 2.0,
+				"text": "Wipe",
+				"who": "teacher"
+			},
+			{
+				"b": 30.0,
+				"len": 2.0,
+				"text": "Wipe",
+				"who": "player"
+			},
+			{
+				"b": 32.0,
+				"len": 2.0,
+				"text": "Dry",
+				"who": "teacher"
+			},
+			{
+				"b": 34.0,
+				"len": 0.5,
+				"text": "Dry",
+				"who": "player"
+			},
+			{
+				"b": 34.5,
+				"len": 3.5,
+				"text": "And again, now sweep",
+				"who": "teacher"
+			},
+			{
+				"b": 38.0,
+				"len": 2.0,
+				"text": "Sweep",
+				"who": "player"
+			},
+			{
+				"b": 40.0,
+				"len": 2.0,
+				"text": "Wipe",
+				"who": "teacher"
+			},
+			{
+				"b": 42.0,
+				"len": 1.5,
+				"text": "Wipe",
+				"who": "player"
+			},
+			{
+				"b": 43.5,
+				"len": 2.5,
+				"text": "And mop",
+				"who": "teacher"
+			},
+			{
+				"b": 46.0,
+				"len": 1.5,
+				"text": "Mop",
+				"who": "player"
+			},
+			{
+				"b": 47.5,
+				"len": 2.5,
+				"text": "Now dry",
+				"who": "teacher"
+			},
+			{
+				"b": 50.0,
+				"len": 1.5,
+				"text": "Dry",
+				"who": "player"
+			},
+			{
+				"b": 51.5,
+				"len": 4.0,
+				"text": "That's how we do it, just keep it movin'",
+				"who": "teacher"
+			},
+			{
+				"b": 55.5,
+				"len": 4.0,
+				"text": "We got no time, so keep it groovin'",
+				"who": "teacher"
+			},
+			{
+				"b": 59.5,
+				"len": 4.0,
+				"text": "There's much to do, so don't be snoozin'",
+				"who": "teacher"
+			},
+			{
+				"b": 63.5,
+				"len": 4.0,
+				"text": "Or else your cash, you might be losin'",
+				"who": "teacher"
+			},
+			{
+				"b": 68.0,
+				"len": 2.0,
+				"text": "Spray the glass",
+				"who": "teacher"
+			},
+			{
+				"b": 70.0,
+				"len": 1.5,
+				"text": "Spray the glass",
+				"who": "player"
+			},
+			{
+				"b": 71.5,
+				"len": 2.5,
+				"text": "Now bag the trash",
+				"who": "teacher"
+			},
+			{
+				"b": 74.0,
+				"len": 2.0,
+				"text": "Bag the trash",
+				"who": "player"
+			},
+			{
+				"b": 76.0,
+				"len": 2.0,
+				"text": "Sort the books",
+				"who": "teacher"
+			},
+			{
+				"b": 78.0,
+				"len": 1.5,
+				"text": "Sort the books",
+				"who": "player"
+			},
+			{
+				"b": 79.5,
+				"len": 2.5,
+				"text": "And wax the back",
+				"who": "teacher"
+			},
+			{
+				"b": 82.0,
+				"len": 0.5,
+				"text": "Wax the back",
+				"who": "player"
+			},
+			{
+				"b": 82.5,
+				"len": 3.5,
+				"text": "Here we go, now spray the glass",
+				"who": "teacher"
+			},
+			{
+				"b": 86.0,
+				"len": 2.0,
+				"text": "Spray the glass",
+				"who": "player"
+			},
+			{
+				"b": 88.0,
+				"len": 2.0,
+				"text": "Wax the back",
+				"who": "teacher"
+			},
+			{
+				"b": 90.0,
+				"len": 1.5,
+				"text": "Wax the back",
+				"who": "player"
+			},
+			{
+				"b": 91.5,
+				"len": 2.5,
+				"text": "Now sort the books",
+				"who": "teacher"
+			},
+			{
+				"b": 94.0,
+				"len": 1.5,
+				"text": "Sort the books",
+				"who": "player"
+			},
+			{
+				"b": 95.5,
+				"len": 2.5,
+				"text": "And bag the trash",
+				"who": "teacher"
+			},
+			{
+				"b": 98.0,
+				"len": 1.5,
+				"text": "Bag the trash",
+				"who": "player"
+			},
+			{
+				"b": 99.5,
+				"len": 4.0,
+				"text": "Now don't forget, we ain't here for fun",
+				"who": "teacher"
+			},
+			{
+				"b": 103.5,
+				"len": 4.0,
+				"text": "Gotta get that grind, gotta earn the funds",
+				"who": "teacher"
+			},
+			{
+				"b": 107.5,
+				"len": 4.0,
+				"text": "Now hold on here, we're almost done",
+				"who": "teacher"
+			},
+			{
+				"b": 111.5,
+				"len": 4.0,
+				"text": "Cause I got 99 problems, but a shift ain't one",
+				"who": "teacher"
+			},
+			{
+				"b": 116.0,
+				"len": 4.0,
+				"text": "Sweep that dust up into the pan",
+				"who": "teacher"
+			},
+			{
+				"b": 120.0,
+				"len": 4.0,
+				"text": "Sweep that dust up in the pan",
+				"who": "player"
+			},
+			{
+				"b": 124.0,
+				"len": 4.0,
+				"text": "Mop that floor all spick and span",
+				"who": "teacher"
+			},
+			{
+				"b": 128.0,
+				"len": 4.0,
+				"text": "Mop that floor all spick and span",
+				"who": "player"
+			},
+			{
+				"b": 132.0,
+				"len": 4.0,
+				"text": "Wipe that table with both your hands",
+				"who": "teacher"
+			},
+			{
+				"b": 136.0,
+				"len": 4.0,
+				"text": "Wipe that table with both my hands",
+				"who": "player"
+			},
+			{
+				"b": 140.0,
+				"len": 4.0,
+				"text": "Dry them down, then do it again",
+				"who": "teacher"
+			},
+			{
+				"b": 144.0,
+				"len": 2.5,
+				"text": "Dry them down, then do it again",
+				"who": "player"
+			},
+			{
+				"b": 146.5,
+				"len": 5.5,
+				"text": "Yeah, you gotta sweep that dust up into the pan",
+				"who": "teacher"
+			},
+			{
+				"b": 152.0,
+				"len": 2.5,
+				"text": "Sweep that dust up into the pan",
+				"who": "player"
+			},
+			{
+				"b": 154.5,
+				"len": 5.5,
+				"text": "And then you wipe that table with both of your hands",
+				"who": "teacher"
+			},
+			{
+				"b": 160.0,
+				"len": 3.5,
+				"text": "Wipe that table with both my hands",
+				"who": "player"
+			},
+			{
+				"b": 163.5,
+				"len": 4.5,
+				"text": "Then you mop that floor all spick and span",
+				"who": "teacher"
+			},
+			{
+				"b": 168.0,
+				"len": 4.0,
+				"text": "Mop that floor all spick and span",
+				"who": "player"
+			},
+			{
+				"b": 172.0,
+				"len": 4.0,
+				"text": "Now good job, you've done it again",
+				"who": "teacher"
+			},
+			{
+				"b": 176.0,
+				"len": 4.0,
+				"text": "Good job me, I did it again",
+				"who": "player"
+			},
+			{
+				"b": 180.0,
+				"len": 4.0,
+				"text": "Spray that glass and don't leave streaks",
+				"who": "teacher"
+			},
+			{
+				"b": 184.0,
+				"len": 4.0,
+				"text": "Spray the glass and don't leave streaks",
+				"who": "player"
+			},
+			{
+				"b": 188.0,
+				"len": 4.0,
+				"text": "Bag that trash all nice and neat",
+				"who": "teacher"
+			},
+			{
+				"b": 192.0,
+				"len": 4.0,
+				"text": "Bag the trash all nice and neat",
+				"who": "player"
+			},
+			{
+				"b": 196.0,
+				"len": 4.0,
+				"text": "Sort those books alphabetically",
+				"who": "teacher"
+			},
+			{
+				"b": 200.0,
+				"len": 3.5,
+				"text": "Sort these books alphabetically",
+				"who": "player"
+			},
+			{
+				"b": 203.5,
+				"len": 4.0,
+				"text": "And wax those back floors definitely",
+				"who": "teacher"
+			},
+			{
+				"b": 207.5,
+				"len": 3.0,
+				"text": "I'll wax those back floors definitely",
+				"who": "player"
+			},
+			{
+				"b": 210.5,
+				"len": 5.5,
+				"text": "That's why we spray that glass and don't leave streaks",
+				"who": "teacher"
+			},
+			{
+				"b": 216.0,
+				"len": 4.0,
+				"text": "Spray the glass and don't leave streaks",
+				"who": "player"
+			},
+			{
+				"b": 220.0,
+				"len": 4.0,
+				"text": "Sort those books alphabetically",
+				"who": "teacher"
+			},
+			{
+				"b": 224.0,
+				"len": 3.5,
+				"text": "Sort these books alphabetically",
+				"who": "player"
+			},
+			{
+				"b": 227.5,
+				"len": 4.0,
+				"text": "Now you wax those back floors definitely",
+				"who": "teacher"
+			},
+			{
+				"b": 231.5,
+				"len": 3.0,
+				"text": "I'll wax those back floors definitely",
+				"who": "player"
+			},
+			{
+				"b": 234.5,
+				"len": 5.5,
+				"text": "And now we'll bag our trash all nice and neat",
+				"who": "teacher"
+			},
+			{
+				"b": 240.0,
+				"len": 4.0,
+				"text": "Bag this trash all nice and neat!",
+				"who": "player"
+			},
+			{
+				"b": 245.5,
+				"len": 3.75,
+				"text": "Phew, quittin' time.",
+				"who": "teacher"
+			},
+			{
+				"b": 249.25,
+				"len": 4.0,
+				"text": "Here's your check, kid. See you tomorrow.",
+				"who": "teacher"
+			}
+		]
+	},
+	"clips": {},
+	"cutscenes": {
+		"intro": {
+			"bg": "C:/Users/Jojo/Documents/project-hop/assets/sprites/sets/library/bg_hop_room.png",
+			"steps": [
+				{
+					"emotion": "sad",
+					"enter": "hop",
+					"side": "right"
+				},
+				{
+					"wait": 0.5
+				},
+				{
+					"emotion": "sad",
+					"say": "hop",
+					"speed": 0.6,
+					"text": "[wave amp=30 freq=6]Mmmf... five more minutes...[/wave]"
+				},
+				{
+					"wait": 0.6
+				},
+				{
+					"emotion": "surprised",
+					"say": "hop",
+					"text": "Wait. Why is it [shake rate=20 level=6]DARK[/shake] out?!"
+				},
+				{
+					"emotion": "surprised",
+					"say": "hop",
+					"text": "[b]9:14?![/b] My shift started at NINE!"
+				},
+				{
+					"exit": "hop"
+				},
+				{
+					"bg": "C:/Users/Jojo/Documents/project-hop/assets/sprites/sets/library/bg_library_door.png"
+				},
+				{
+					"enter": "binn",
+					"side": "left"
+				},
+				{
+					"say": "binn",
+					"text": "Well, well. You must be the night guy."
+				},
+				{
+					"emotion": "surprised",
+					"enter": "hop",
+					"side": "right"
+				},
+				{
+					"emotion": "surprised",
+					"say": "hop",
+					"text": "Hop! Yes! Sorry! I, uh... overslept. Into the night. Somehow."
+				},
+				{
+					"say": "binn",
+					"text": "Fourteen minutes late on day one. [wave amp=20 freq=5]Bold.[/wave]"
+				},
+				{
+					"emotion": "sad",
+					"say": "hop",
+					"text": "[shake rate=20 level=8]Please[/shake] don't fire me. I need this check. The circuit's entry fee is due Friday."
+				},
+				{
+					"emotion": "happy",
+					"say": "binn",
+					"text": "A rapper, huh? Then you'll love this. Everything we do in here, we do [b]on the beat[/b]."
+				},
+				{
+					"say": "binn",
+					"text": "I call it, you repeat it. Sweep, mop, wipe, dry."
+				},
+				{
+					"emotion": "happy",
+					"say": "binn",
+					"text": "Hit it [wave amp=30 freq=6]right on the beat[/wave]... and if you've got some flavor, [color=#ff4f9a][shake rate=20 level=8]freestyle[/shake][/color] it."
+				},
+				{
+					"emotion": "neutral",
+					"say": "hop",
+					"text": "I... what?"
+				},
+				{
+					"say": "binn",
+					"text": "Grab a broom, rookie. You'll pick it up in no time."
+				}
+			]
+		},
+		"outro": {
+			"bg": "C:/Users/Jojo/Documents/project-hop/assets/sprites/sets/library/bg_library_dawn.png",
+			"steps": [
+				{
+					"emotion": "surprised",
+					"enter": "hop",
+					"side": "right"
+				},
+				{
+					"emotion": "surprised",
+					"say": "hop",
+					"text": "Is that... the sun?"
+				},
+				{
+					"emotion": "happy",
+					"enter": "binn",
+					"side": "left"
+				},
+				{
+					"emotion": "happy",
+					"say": "binn",
+					"text": "5 A.M. on the dot. Floors shining, glass streak-free, books... [wave amp=20 freq=5]alphabetical.[/wave]"
+				},
+				{
+					"say": "binn",
+					"text": "Not bad, rookie. Not bad at all."
+				},
+				{
+					"emotion": "sad",
+					"say": "hop",
+					"text": "So... I still have a job?"
+				},
+				{
+					"emotion": "happy",
+					"say": "binn",
+					"text": "You've got a job. And payday's Friday."
+				},
+				{
+					"emotion": "happy",
+					"say": "hop",
+					"text": "[shake rate=20 level=6]Entry fee, here I come![/shake]"
+				},
+				{
+					"say": "binn",
+					"text": "Same time tomorrow. And Hop?"
+				},
+				{
+					"emotion": "happy",
+					"say": "binn",
+					"speed": 0.7,
+					"text": "Set [b]two[/b] alarms."
+				}
+			]
+		}
+	},
+	"format": 1.0,
+	"freestyle": {
+		"east": [],
+		"l": [],
+		"north": [],
+		"r": [],
+		"south": [],
+		"west": []
+	},
+	"id": "overnight",
+	"lead_in": 2.0,
+	"offset": 0.0191,
+	"roles": {
+		"player": "hop",
+		"teacher": "binn"
+	},
+	"set": "library",
+	"title": "Overnight Maintenance"
+}

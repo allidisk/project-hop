@@ -11,6 +11,7 @@ extends RefCounted
 ##   (audio.player_full = the player's whole take; each player note plays its slice)
 ##   "clips": {"yeah": "clips/yeah.wav"},          # optional extra clips (ad-libs)
 ##   "freestyle": {"north": ["yeah"], ...},        # clip names per button (empty = reuse take slices)
+##   "freestyle_acts": {"sweep": ["sweep_1", ...]}, # clip names per cleaning move (wins over per-button)
 ##   "characters": {"hop": {...}}, "roles": {"teacher": "kiki", "player": "hop"},
 ##   "cutscenes": {"intro": {"bg": "#9fd3e0", "steps": [...]}, "outro": {...}},
 ##   "chart": {"phrases": [...]} }

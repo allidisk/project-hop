@@ -617,6 +617,12 @@ func validate() -> Dictionary:
 			if not p.clips.has(str(cl)):
 				errors.append("Freestyle %s: clip '%s' isn't in the clip list." % [b, cl])
 			used[str(cl)] = true
+	var fs_acts: Dictionary = p.get("freestyle_acts", {})
+	for act: String in fs_acts:
+		for cl: Variant in fs_acts[act]:
+			if not p.clips.has(str(cl)):
+				errors.append("Freestyle for %s lines: clip '%s' isn't in the clip list." % [act, cl])
+			used[str(cl)] = true
 	var unused: Array[String] = []
 	for k: String in p.clips:
 		if not used.has(k):
