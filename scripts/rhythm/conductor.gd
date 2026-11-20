@@ -27,6 +27,19 @@ func _ready() -> void:
 	add_child(_player)
 
 
+var _pause_usec := 0
+
+
+## Pausing the tree pauses the song; shift the system clock too, so the
+## clock (used before the music starts) doesn't jump ahead on resume.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		_pause_usec = Time.get_ticks_usec()
+	elif what == NOTIFICATION_UNPAUSED and _pause_usec > 0:
+		_start_usec += Time.get_ticks_usec() - _pause_usec
+		_pause_usec = 0
+
+
 func sec_per_beat() -> float:
 	return 60.0 / bpm
 

@@ -177,6 +177,10 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.show_title(chart.title)
+	pause_menu = PauseMenu.new()
+	add_child(pause_menu)
+	pause_menu.retry_requested.connect(func() -> void: get_tree().reload_current_scene())
+	pause_menu.quit_requested.connect(func() -> void: Game.goto(Game.MENU_SCENE))
 
 	_vox = AudioStreamPlayer.new()
 	_vox.bus = "Music"  # Hop's vocals are part of the song
@@ -495,6 +499,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					Game.advance()
 		State.PLAYING:
+			if event.is_action_pressed("start") or event.is_action_pressed("skip"):
+				pause_menu.open()
+				get_viewport().set_input_as_handled()
+				return
 			for btn in InputSetup.BUTTONS:
 				if event.is_action_pressed("btn_" + btn):
 					if not level.has_clips():
@@ -750,3 +758,14 @@ func _update_dope(delta: float, beat: float) -> void:
 		if not is_equal_approx(_teacher_vol, goal):
 			_teacher_vol = move_toward(_teacher_vol, goal, delta / TEACHER_STEM_FADE)
 			_sync.set_sync_stream_volume(_teacher_index, linear_to_db(maxf(_teacher_vol, 0.0001)))
+
+
+# --- Pause --------------------------------------------------------------------------
+
+var pause_menu: PauseMenu
+
+
+## Clicking away from the game mid-song pauses it.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == State.PLAYING and pause_menu:
+		pause_menu.open()
