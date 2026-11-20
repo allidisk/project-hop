@@ -4,7 +4,7 @@ extends Node
 ## slots, and the menu music that keeps playing across menu screens.
 
 const LEVELS_DIR := "res://levels"
-const DEFAULT_LEVEL := "res://levels/warmup"
+const DEFAULT_LEVEL := "res://levels/overnight"
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 const SAVE_SELECT_SCENE := "res://scenes/save_select.tscn"
 const FREEPLAY_SCENE := "res://scenes/freeplay.tscn"

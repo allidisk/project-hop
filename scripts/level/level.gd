@@ -4,7 +4,7 @@ extends RefCounted
 ## assets (the same layout as an exported Hop Studio .zip).
 ##
 ## level.json (format 1):
-## { "format": 1, "id": "warmup", "title": "...", "bpm": 96, "offset": 0.0,
+## { "format": 1, "id": "overnight", "title": "...", "bpm": 96, "offset": 0.0,
 ##   "lead_in": 4, "beats_per_bar": 4,
 ##   "audio": {"instrumental": "audio/instrumental.ogg", "instrumental_bad": "...", "instrumental_terrible": "...",
 ##             "teacher": "...", "player_full": "..."},   # optional mixes for the Bad and Terrible modes
