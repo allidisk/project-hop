@@ -467,6 +467,7 @@ func _process(_delta: float) -> void:
 		if stage_set:
 			stage_set.on_section(chart.sections[_section_next].title)
 		_section_next += 1
+	_tips(b)
 	_update_subtitle(b)
 	hud.bar.dope = _dope_now
 	hud.update_play(b, judge.current_phrase(), judge)
@@ -802,3 +803,24 @@ func _results_react(beat: float) -> void:
 			player.spin()
 	if not _failed and whole % 2 == 0:
 		teacher.pose("south")
+
+
+# --- First-play tips ----------------------------------------------------------------
+
+var _freestyle_tip_at := -1.0
+
+
+## One-time tips: how to freestyle (partway into the first lesson), and what
+## Dope means (the first time you get there). Shown once ever, then remembered.
+func _tips(b: float) -> void:
+	if _freestyle_tip_at < 0.0:
+		# a few lines into the first step, so the basics have sunk in
+		var first := chart.sections[0].beat if not chart.sections.is_empty() else 0.0
+		_freestyle_tip_at = first + 10.0
+	if b >= _freestyle_tip_at and _freestyle_tip_at > -2.0:
+		_freestyle_tip_at = -3.0  # done for this play
+		if Game.first_time_tip("freestyle"):
+			hud.show_tip("TIP: tap extra buttons ON THE BEAT between notes to FREESTYLE.\nFreestyle well to go DOPE!", 6.0)
+	if judge.is_dope() and Game.first_time_tip("dope"):
+		Game.first_time_tip("freestyle")  # found it on their own: no need to explain freestyle
+		hud.show_tip("DOPE! Binn's stepping aside: the whole line is yours.\nAny buttons, just keep it on the beat!", 5.0)

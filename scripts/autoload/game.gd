@@ -29,6 +29,8 @@ var level: Level
 var input_offset_ms := 0.0
 ## Level ids the player has cleared.
 var cleared: Array[String] = []
+## One-time tips already shown ("freestyle", "dope").
+var tips_seen: Array[String] = []
 var cutscene_data: Dictionary = {}
 var _queue: Array = []
 var _music: AudioStreamPlayer
@@ -113,6 +115,15 @@ func mark_cleared(level_id: String) -> void:
 		save_settings()
 
 
+## True the first time a tip is asked for (and remembers it).
+func first_time_tip(tip: String) -> bool:
+	if tip in tips_seen:
+		return false
+	tips_seen.append(tip)
+	save_settings()
+	return true
+
+
 func has_progress() -> bool:
 	return not cleared.is_empty()
 
@@ -146,6 +157,7 @@ func load_settings() -> void:
 	if cfg.load(SETTINGS_PATH) == OK:
 		input_offset_ms = float(cfg.get_value("timing", "input_offset_ms", 0.0))
 		cleared.assign(cfg.get_value("progress", "cleared", []))
+		tips_seen.assign(cfg.get_value("progress", "tips_seen", []))
 		resolution = cfg.get_value("video", "resolution", resolution)
 		frame_rate = int(cfg.get_value("video", "frame_rate", frame_rate))
 		for b: String in volume:
@@ -165,6 +177,7 @@ func save_settings() -> void:
 	cfg.load(SETTINGS_PATH)  # keep any other sections
 	cfg.set_value("timing", "input_offset_ms", input_offset_ms)
 	cfg.set_value("progress", "cleared", cleared)
+	cfg.set_value("progress", "tips_seen", tips_seen)
 	cfg.set_value("video", "fullscreen", is_fullscreen())
 	cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("video", "frame_rate", frame_rate)
