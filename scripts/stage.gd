@@ -404,8 +404,11 @@ func _finish(failed := false) -> void:
 	_join = {}
 	hud.set_subtitle("")
 	hud.show_results(judge, failed)
+	_cut_to("two", 0.8)
+	_performer = null
 	if failed:
 		player.pose("miss")
+		player.set_mood("frown")
 
 
 func _process(_delta: float) -> void:
@@ -415,6 +418,8 @@ func _process(_delta: float) -> void:
 		player.set_beat(idle)
 		teacher.energy = 0.5
 		player.energy = 0.5
+		if state == State.RESULTS:
+			_results_react(idle)
 		_update_camera(_delta, idle)
 		if stage_set:
 			stage_set.beat = idle
@@ -769,3 +774,31 @@ var pause_menu: PauseMenu
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == State.PLAYING and pause_menu:
 		pause_menu.open()
+
+
+# --- Results reaction ---------------------------------------------------------------
+
+var _results_beat := -1
+
+
+## On the results screen Hop reacts on the beat: cheers for Good/Dope, a
+## nervous shuffle for Bad, a slump for Terrible or a fail. Binn nods along.
+func _results_react(beat: float) -> void:
+	var whole := floori(beat)
+	if whole == _results_beat:
+		return
+	_results_beat = whole
+	if _failed or judge.rank == Judge.Rank.TERRIBLE:
+		if whole % 2 == 0:
+			player.pose("miss")
+		player.energy = 0.25
+	elif judge.rank == Judge.Rank.BAD:
+		player.pose("west" if whole % 2 == 0 else "east")
+		player.energy = 0.45
+	else:
+		player.act("cheer")
+		player.energy = 1.2 if judge.rank == Judge.Rank.DOPE else 0.9
+		if judge.rank == Judge.Rank.DOPE and whole % 4 == 0:
+			player.spin()
+	if not _failed and whole % 2 == 0:
+		teacher.pose("south")

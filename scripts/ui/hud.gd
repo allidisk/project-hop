@@ -178,15 +178,94 @@ func flash_center(text: String, col := Color.WHITE) -> void:
 	_center_tween.tween_property(center_label, "modulate:a", 0.0, 0.5).set_delay(0.25)
 
 
+## The results card: a paper card that swings in with the mode stamped on it,
+## the score counting up, the hit breakdown and best combo.
 func show_results(judge: Judge, failed: bool) -> void:
 	bar.visible = false
+	set_subtitle("")
 	if _center_tween:
 		_center_tween.kill()
-	center_label.modulate.a = 1.0
-	center_label.add_theme_color_override("font_color", Judge.RANK_COLORS[judge.rank])
-	center_label.add_theme_font_size_override("font_size", 64)
+	center_label.text = ""
+	feedback_label.text = ""
+	score_label.text = ""
+	combo_label.text = ""
+	rank_label.text = ""
+	help_label.text = ""
+
+	var card := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("fffaf0")
+	sb.border_color = ButtonGlyph.INK
+	sb.set_border_width_all(9)
+	sb.set_corner_radius_all(30)
+	sb.shadow_color = Color(ButtonGlyph.INK, 0.45)
+	sb.shadow_offset = Vector2(12, 14)
+	sb.content_margin_left = 70
+	sb.content_margin_right = 70
+	sb.content_margin_top = 30
+	sb.content_margin_bottom = 36
+	card.add_theme_stylebox_override("panel", sb)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	card.add_child(box)
+	var col: Color = Judge.RANK_COLORS[judge.rank]
+	box.add_child(_results_label("TRY AGAIN..." if failed else "SONG CLEAR!", 88, ButtonGlyph.INK))
+	var score_l := _results_label("SCORE  0", 60, ButtonGlyph.INK)
+	box.add_child(score_l)
 	var c := judge.counts
-	center_label.text = "%s\n%s   score %d   best combo %d\nperfect %d  great %d  ok %d  miss %d\n\n[ press any button ]" % [
-		"TRY AGAIN..." if failed else "SONG CLEAR!", Judge.RANK_NAMES[judge.rank], judge.score,
-		judge.max_combo, c.get("perfect", 0), c.get("great", 0), c.get("ok", 0), c.get("miss", 0),
-	]
+	var grades := HBoxContainer.new()
+	grades.alignment = BoxContainer.ALIGNMENT_CENTER
+	grades.add_theme_constant_override("separation", 34)
+	for g in ["perfect", "great", "ok", "sloppy", "miss"]:
+		var gl := _results_label("%s\n%d" % [g.to_upper(), int(c.get(g, 0))], 34, Judge.GRADE_COLORS[g])
+		gl.add_theme_color_override("font_outline_color", ButtonGlyph.INK)
+		gl.add_theme_constant_override("outline_size", 8)
+		grades.add_child(gl)
+	box.add_child(grades)
+	box.add_child(_results_label("BEST COMBO  %d" % judge.max_combo, 40, ButtonGlyph.INK))
+	var prompt := _results_label("[ press any button ]", 30, Color(ButtonGlyph.INK, 0.6))
+	box.add_child(prompt)
+	add_child(card)
+	card.reset_size()
+	var sz := card.get_combined_minimum_size()
+	card.size = sz
+	card.pivot_offset = sz * 0.5
+	var home := Vector2(700 - sz.x * 0.5, 540 - sz.y * 0.5 - 40)  # left of centre: Hop celebrates on the right
+	card.position = home + Vector2(0, -900)
+	card.rotation_degrees = -12.0
+
+	# the mode, stamped at an angle over the card's corner
+	var stamp := Label.new()
+	stamp.text = Judge.RANK_NAMES[judge.rank]
+	stamp.add_theme_font_size_override("font_size", 110)
+	stamp.add_theme_color_override("font_color", col)
+	stamp.add_theme_color_override("font_outline_color", ButtonGlyph.INK)
+	stamp.add_theme_constant_override("outline_size", 22)
+	stamp.reset_size()
+	stamp.pivot_offset = stamp.size * 0.5
+	stamp.position = home + Vector2(sz.x - stamp.size.x * 0.55, -stamp.size.y * 0.45)
+	stamp.rotation_degrees = 14.0
+	stamp.scale = Vector2.ONE * 3.0
+	stamp.modulate.a = 0.0
+	add_child(stamp)
+
+	var t := create_tween()
+	t.tween_property(card, "position", home, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(card, "rotation_degrees", -2.0, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(v: float) -> void: score_l.text = "SCORE  %d" % roundi(v), 0.0, float(judge.score), 0.9) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(stamp, "modulate:a", 1.0, 0.05)
+	t.parallel().tween_property(stamp, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_callback(func() -> void:
+		var pt := create_tween().set_loops()
+		pt.tween_property(prompt, "modulate:a", 0.3, 0.5)
+		pt.tween_property(prompt, "modulate:a", 1.0, 0.5))
+
+
+func _results_label(text: String, size: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", col)
+	return l
