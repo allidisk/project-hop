@@ -1,0 +1,9 @@
+# Godot's cache (rebuilt on import)
+.godot/
+# Export output
+/build/
+# Play logs are per-machine debugging data
+/play_logs/*.json
+# OS junk
+Thumbs.db
+desktop.ini

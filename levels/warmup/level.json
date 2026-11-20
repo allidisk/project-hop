@@ -1,0 +1,397 @@
+{
+	"format": 1.0,
+	"id": "warmup",
+	"title": "Warm-Up Hop",
+	"bpm": 96.0,
+	"offset": 0.0,
+	"lead_in": 4.0,
+	"beats_per_bar": 4.0,
+	"audio": {
+		"instrumental": "",
+		"teacher": "",
+		"player_full": ""
+	},
+	"clips": {},
+	"freestyle": {
+		"north": [],
+		"east": [],
+		"south": [],
+		"west": [],
+		"l": [],
+		"r": []
+	},
+	"roles": {
+		"teacher": "binn",
+		"player": "hop"
+	},
+	"characters": {
+		"hop": {
+			"name": "Hop",
+			"color": "#4fa3e8",
+			"side": "right",
+			"cps": 42.0,
+			"rig": "hop",
+			"voice": {
+				"pitch": 185.0,
+				"variance": 0.07,
+				"blip_every": 2.0,
+				"overlap": 2.0,
+				"length": 0.08,
+				"clips": {
+					"a": "res://assets/sfx/dialogue/hop/a.ogg",
+					"e": "res://assets/sfx/dialogue/hop/e.ogg",
+					"i": "res://assets/sfx/dialogue/hop/i.ogg",
+					"o": "res://assets/sfx/dialogue/hop/o.ogg",
+					"u": "res://assets/sfx/dialogue/hop/oo.ogg"
+				}
+			},
+			"portraits": {},
+			"placeholder": {
+				"outfit": "#4fa3e8",
+				"skin": "#f2c08a"
+			}
+		},
+		"binn": {
+			"name": "Binn",
+			"color": "#3f5a91",
+			"side": "left",
+			"cps": 38.0,
+			"voice": {
+				"pitch": 290.0,
+				"variance": 0.09,
+				"blip_every": 2.0,
+				"overlap": 2.0,
+				"length": 0.07
+			},
+			"portraits": {},
+			"placeholder": {
+				"outfit": "#3f5a91",
+				"skin": "#4a4a4a"
+			},
+			"rig": "binn"
+		}
+	},
+	"cutscenes": {
+		"intro": {
+			"bg": "#9fd3e0",
+			"steps": [
+				{
+					"enter": "hop",
+					"side": "right"
+				},
+				{
+					"wait": 0.4
+				},
+				{
+					"say": "hop",
+					"text": "Okay... first day. Deep breath, Hop. You've got this."
+				},
+				{
+					"say": "binn",
+					"side": "left",
+					"emotion": "happy",
+					"text": "HEY HEY! You must be the new kid!"
+				},
+				{
+					"say": "hop",
+					"emotion": "surprised",
+					"text": "Wha-! Oh! Um, yes? That's me?"
+				},
+				{
+					"say": "binn",
+					"emotion": "neutral",
+					"text": "I'm Binn. Here's the deal: I [b]call[/b], you [b]answer[/b]."
+				},
+				{
+					"say": "binn",
+					"emotion": "happy",
+					"text": "Match my moves [wave amp=30 freq=6]right on the beat[/wave], and if you're feeling it..."
+				},
+				{
+					"say": "binn",
+					"speed": 0.6,
+					"text": "...throw in some [color=#ff4f9a][shake rate=20 level=8]freestyle[/shake][/color] of your own."
+				},
+				{
+					"say": "hop",
+					"emotion": "sad",
+					"text": "What if I mess up?"
+				},
+				{
+					"say": "binn",
+					"emotion": "happy",
+					"text": "Then you get back up and hop again! Ready? Let's GO!"
+				},
+				{
+					"say": "hop",
+					"emotion": "happy",
+					"text": "Let's go!"
+				},
+				{
+					"exit": "binn"
+				},
+				{
+					"exit": "hop"
+				},
+				{
+					"wait": 0.5
+				}
+			]
+		}
+	},
+	"chart": {
+		"phrases": [
+			{
+				"start": 0.0,
+				"length": 4.0,
+				"notes": [
+					{
+						"b": 0.0,
+						"btn": "south",
+						"text": "kick"
+					},
+					{
+						"b": 1.0,
+						"btn": "south",
+						"text": "push"
+					},
+					{
+						"b": 2.0,
+						"btn": "south",
+						"text": "kick"
+					},
+					{
+						"b": 3.0,
+						"btn": "south",
+						"text": "push"
+					}
+				]
+			},
+			{
+				"start": 8.0,
+				"length": 4.0,
+				"notes": [
+					{
+						"b": 0.0,
+						"btn": "east",
+						"text": "step"
+					},
+					{
+						"b": 1.0,
+						"btn": "west",
+						"text": "step"
+					},
+					{
+						"b": 2.0,
+						"btn": "east",
+						"text": "step"
+					},
+					{
+						"b": 3.0,
+						"btn": "west",
+						"text": "step"
+					}
+				]
+			},
+			{
+				"start": 16.0,
+				"length": 8.0,
+				"solo": true,
+				"response": [],
+				"notes": [
+					{
+						"b": 0,
+						"btn": "l",
+						"text": "nice!"
+					},
+					{
+						"b": 2,
+						"btn": "r",
+						"text": "now"
+					},
+					{
+						"b": 4,
+						"btn": "north",
+						"text": "show me"
+					},
+					{
+						"b": 6,
+						"btn": "south",
+						"text": "more!"
+					}
+				]
+			},
+			{
+				"start": 24.0,
+				"length": 4.0,
+				"notes": [
+					{
+						"b": 0.0,
+						"btn": "north",
+						"text": "up"
+					},
+					{
+						"b": 1.5,
+						"btn": "north",
+						"text": "up"
+					},
+					{
+						"b": 2.0,
+						"btn": "south",
+						"text": "down"
+					},
+					{
+						"b": 3.0,
+						"btn": "south",
+						"text": "down"
+					}
+				]
+			},
+			{
+				"start": 32.0,
+				"length": 4.0,
+				"notes": [
+					{
+						"b": 0.0,
+						"btn": "l",
+						"text": "left"
+					},
+					{
+						"b": 0.5,
+						"btn": "r",
+						"text": "right"
+					},
+					{
+						"b": 1.0,
+						"btn": "l",
+						"text": "left"
+					},
+					{
+						"b": 2.0,
+						"btn": "north",
+						"text": "hey"
+					},
+					{
+						"b": 3.0,
+						"btn": "north",
+						"text": "ho!"
+					}
+				]
+			},
+			{
+				"start": 40.0,
+				"length": 4.0,
+				"notes": [
+					{
+						"b": 0.0,
+						"btn": "west",
+						"text": "spin"
+					},
+					{
+						"b": 0.5,
+						"btn": "east",
+						"text": "spin"
+					},
+					{
+						"b": 1.0,
+						"btn": "south",
+						"text": "drop"
+					},
+					{
+						"b": 2.0,
+						"btn": "north",
+						"text": "jump"
+					},
+					{
+						"b": 2.5,
+						"btn": "north",
+						"text": "jump"
+					},
+					{
+						"b": 3.0,
+						"btn": "south",
+						"text": "land"
+					}
+				]
+			}
+		],
+		"sections": [
+			{
+				"b": 0.0,
+				"title": "Step 1"
+			},
+			{
+				"b": 24.0,
+				"title": "Step 2"
+			}
+		],
+		"subtitles": [
+			{
+				"b": 0.0,
+				"len": 4.0,
+				"text": "Kick it, push it, kick it, push it",
+				"who": "teacher"
+			},
+			{
+				"b": 4.0,
+				"len": 4.0,
+				"text": "Kick it, push it, kick it, push it",
+				"who": "player"
+			},
+			{
+				"b": 8.0,
+				"len": 4.0,
+				"text": "Step to the right, step to the left",
+				"who": "teacher"
+			},
+			{
+				"b": 12.0,
+				"len": 4.0,
+				"text": "Step to the right, step to the left",
+				"who": "player"
+			},
+			{
+				"b": 16.0,
+				"len": 8.0,
+				"text": "Nice! Now show me what else you got... more!",
+				"who": "teacher"
+			},
+			{
+				"b": 24.0,
+				"len": 4.0,
+				"text": "Up, up, then down, down",
+				"who": "teacher"
+			},
+			{
+				"b": 28.0,
+				"len": 4.0,
+				"text": "Up, up, then down, down",
+				"who": "player"
+			},
+			{
+				"b": 32.0,
+				"len": 4.0,
+				"text": "Left, right, left, hey, ho!",
+				"who": "teacher"
+			},
+			{
+				"b": 36.0,
+				"len": 4.0,
+				"text": "Left, right, left, hey, ho!",
+				"who": "player"
+			},
+			{
+				"b": 40.0,
+				"len": 4.0,
+				"text": "Spin it, drop it, jump jump, land",
+				"who": "teacher"
+			},
+			{
+				"b": 44.0,
+				"len": 4.0,
+				"text": "Spin it, drop it, jump jump, land",
+				"who": "player"
+			}
+		]
+	}
+}
