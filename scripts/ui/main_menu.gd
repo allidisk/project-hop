@@ -5,11 +5,11 @@ extends Node3D
 ##
 ## Controls: arrows / D-pad / mouse to move, Enter / A to pick.
 
-const OPTIONS := ["NEW", "CONTINUE", "OPTIONS", "EXIT"]
+const OPTIONS := ["START", "FREEPLAY", "OPTIONS", "EXIT"]
 ## Where each option sits (screen, 1920x1080) and which way Hop points.
 const SLOTS := [
-	{"pos": Vector2(330, 470), "side": "left", "high": true},     # NEW
-	{"pos": Vector2(330, 760), "side": "left", "high": false},    # CONTINUE
+	{"pos": Vector2(330, 470), "side": "left", "high": true},     # START
+	{"pos": Vector2(330, 760), "side": "left", "high": false},    # FREEPLAY
 	{"pos": Vector2(1590, 470), "side": "right", "high": true},   # OPTIONS
 	{"pos": Vector2(1590, 760), "side": "right", "high": false},  # EXIT
 ]
@@ -45,7 +45,6 @@ var _last_beat := -1
 var _busy := false
 var _blip_move: AudioStream
 var _blip_ok: AudioStream
-var _blip_no: AudioStream
 var _sfx: AudioStreamPlayer
 var _confetti: Array[PaperPart] = []
 var _glow: MeshInstance3D
@@ -57,11 +56,10 @@ func _ready() -> void:
 	_build_ui()
 	_blip_move = Synth.blip(660.0, 0.05, 0.35)
 	_blip_ok = Synth.blip(990.0, 0.12, 0.45, 0.3)
-	_blip_no = Synth.blip(180.0, 0.12, 0.4, 0.6)
 	_sfx = AudioStreamPlayer.new()
 	_sfx.bus = "Effects"
 	add_child(_sfx)
-	sel = 1 if Game.has_progress() else 0
+	sel = 0
 	_select(sel, true)
 
 
@@ -249,10 +247,6 @@ func _layout_cards() -> void:
 		c.position = (SLOTS[i].pos as Vector2) - c.size * 0.5
 
 
-func _can_continue() -> bool:
-	return Game.has_progress()
-
-
 func _select(i: int, quiet := false) -> void:
 	if _busy:
 		return
@@ -262,8 +256,6 @@ func _select(i: int, quiet := false) -> void:
 		var sb := _cards[k].get_theme_stylebox("panel") as StyleBoxFlat
 		var on := k == sel
 		sb.bg_color = HILITE if on else PAPER
-		var dim: bool = OPTIONS[k] == "CONTINUE" and not _can_continue()
-		_labels[k].add_theme_color_override("font_color", Color(INK, 0.35) if dim else INK)
 	var s: Dictionary = SLOTS[sel]
 	hop.pose_dict(POINT["%s_%s" % [s.side, "high" if s.high else "low"]])
 	if changed and not quiet:
@@ -301,17 +293,6 @@ func _confirm() -> void:
 	if _busy:
 		return
 	var opt: String = OPTIONS[sel]
-	if opt == "CONTINUE" and not _can_continue():
-		_sfx.stream = _blip_no
-		_sfx.play()
-		var c := _cards[sel]
-		var t := create_tween()
-		for k in 3:
-			t.tween_property(c, "position:x", c.position.x + 12, 0.04)
-			t.tween_property(c, "position:x", c.position.x - 12, 0.04)
-		t.tween_property(c, "position:x", c.position.x, 0.04)
-		hop.set_mood("frown", 0.6)
-		return
 	_busy = true
 	_sfx.stream = _blip_ok
 	_sfx.play()
@@ -327,10 +308,10 @@ func _confirm() -> void:
 
 func _go(opt: String) -> void:
 	match opt:
-		"NEW":
-			Game.new_game()
-		"CONTINUE":
-			Game.goto(Game.LEVEL_SELECT_SCENE)
+		"START":
+			Game.goto(Game.SAVE_SELECT_SCENE)
+		"FREEPLAY":
+			Game.goto(Game.FREEPLAY_SCENE)
 		"OPTIONS":
 			Game.goto(Game.OPTIONS_SCENE)
 		"EXIT":

@@ -1,12 +1,13 @@
 extends Node
-## Game flow: the loaded level and what plays next
-## (intro cutscene -> stage -> outro cutscene -> level select), settings,
-## saved progress, and the menu music that keeps playing across menu screens.
+## Game flow: the loaded level and what plays next (intro cutscene -> stage
+## -> outro cutscene -> next story song / freeplay), settings, the three save
+## slots, and the menu music that keeps playing across menu screens.
 
 const LEVELS_DIR := "res://levels"
 const DEFAULT_LEVEL := "res://levels/warmup"
 const MENU_SCENE := "res://scenes/main_menu.tscn"
-const LEVEL_SELECT_SCENE := "res://scenes/menu.tscn"
+const SAVE_SELECT_SCENE := "res://scenes/save_select.tscn"
+const FREEPLAY_SCENE := "res://scenes/freeplay.tscn"
 const OPTIONS_SCENE := "res://scenes/options.tscn"
 const STAGE_SCENE := "res://scenes/stage.tscn"
 const CUTSCENE_SCENE := "res://scenes/cutscene.tscn"
@@ -27,10 +28,6 @@ var level: Level
 ## Timing calibration: how early (-) or late (+) the player taps, on average,
 ## in ms. Press times are shifted by this so hits line up with the music.
 var input_offset_ms := 0.0
-## Level ids the player has cleared.
-var cleared: Array[String] = []
-## One-time tips already shown ("freestyle", "dope").
-var tips_seen: Array[String] = []
 var cutscene_data: Dictionary = {}
 var _queue: Array = []
 var _music: AudioStreamPlayer
@@ -42,6 +39,7 @@ var _music_last := 0.0
 func _ready() -> void:
 	_make_buses()
 	load_settings()
+	load_saves()
 	_music = AudioStreamPlayer.new()
 	_music.volume_db = -3.0
 	_music.bus = "Music"
@@ -72,27 +70,49 @@ func list_levels() -> Array[String]:
 
 # --- Flow ------------------------------------------------------------------------
 
-func play_level(l: Level) -> void:
+## "story" (from a save slot: on to the next song) or "freeplay" (back to the list).
+var play_mode := "story"
+
+
+func play_level(l: Level, mode := "story") -> void:
 	stop_menu_music()
 	level = l
+	play_mode = mode
 	_queue.clear()
-	if l.cutscenes.has("intro"):
+	if l.cutscenes.has("intro") and mode == "story":
 		_queue.append(["cutscene", "intro"])
 	_queue.append(["stage"])
-	if l.cutscenes.has("outro"):
+	if l.cutscenes.has("outro") and mode == "story":
 		_queue.append(["cutscene", "outro"])
 	advance()
 
 
-func new_game() -> void:
-	var l := Level.load_dir(CAMPAIGN[0])
+## Story mode for a save: its next uncleared song (or the last one if all clear).
+func play_story(slot: int) -> void:
+	set_active(slot)
+	var next: String = CAMPAIGN[CAMPAIGN.size() - 1]
+	for path: String in CAMPAIGN:
+		if not path.get_file() in active_save().get("cleared", []):
+			next = path
+			break
+	var l := Level.load_dir(next)
 	if l:
-		play_level(l)
+		play_level(l, "story")
 
 
 func advance() -> void:
 	if _queue.is_empty():
-		goto(LEVEL_SELECT_SCENE)
+		if play_mode == "freeplay":
+			goto(FREEPLAY_SCENE)
+			return
+		# story: straight on to the next song once this one is cleared
+		var i := CAMPAIGN.find(level.dir) if level else -1
+		if i >= 0 and i + 1 < CAMPAIGN.size() and level.get_id() in active_save().get("cleared", []):
+			var nl := Level.load_dir(CAMPAIGN[i + 1])
+			if nl:
+				play_level(nl, "story")
+				return
+		goto(MENU_SCENE)
 		return
 	var step: Array = _queue.pop_front()
 	if step[0] == "cutscene":
@@ -114,34 +134,143 @@ func open_calibration() -> void:
 	goto(CALIBRATION_SCENE)
 
 
-# --- Progress --------------------------------------------------------------------
+# --- Save slots --------------------------------------------------------------------
+# user://saves.json holds three slots. A slot is {} when empty, else:
+# {name, created, last_played, cleared: [level ids], tips_seen: [...],
+#  songs: {level id: {plays, clears, best_score, best_grade, best_accuracy,
+#                     best_combo, best_dope_lines, perfects, last_played, best_date}}}
 
-func mark_cleared(level_id: String) -> void:
-	if not level_id in cleared:
-		cleared.append(level_id)
-		save_settings()
+const SAVES_PATH := "user://saves.json"
+const SLOT_COUNT := 3
+const NAME_MAX := 10
+const GRADE_ORDER := "SABCDF"
+
+var saves: Array = [{}, {}, {}]
+## The save being played (-1 = none: freeplay as a guest, nothing is kept).
+var active_slot := -1
+var _guest_tips: Array = []
 
 
-## True the first time a tip is asked for (and remembers it).
-func first_time_tip(tip: String) -> bool:
-	if tip in tips_seen:
-		return false
-	tips_seen.append(tip)
-	save_settings()
-	return true
+func load_saves() -> void:
+	saves = [{}, {}, {}]
+	active_slot = -1
+	if FileAccess.file_exists(SAVES_PATH):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVES_PATH))
+		if d is Dictionary:
+			var list: Array = d.get("slots", [])
+			for i in mini(list.size(), SLOT_COUNT):
+				if list[i] is Dictionary:
+					saves[i] = list[i]
+			active_slot = int(d.get("last_slot", -1))
+	if not slot_used(active_slot):
+		active_slot = -1
+
+
+func save_saves() -> void:
+	var f := FileAccess.open(SAVES_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"slots": saves, "last_slot": active_slot}, "\t"))
+
+
+func slot_used(i: int) -> bool:
+	return i >= 0 and i < SLOT_COUNT and not saves[i].is_empty()
+
+
+func create_slot(i: int, slot_name: String) -> void:
+	var now := Time.get_datetime_string_from_system(false, true)
+	saves[i] = {"name": slot_name.strip_edges().left(NAME_MAX), "created": now, "last_played": now,
+		"cleared": [], "tips_seen": [], "songs": {}}
+	active_slot = i
+	save_saves()
+
+
+func delete_slot(i: int) -> void:
+	saves[i] = {}
+	if active_slot == i:
+		active_slot = -1
+	save_saves()
+
+
+func set_active(i: int) -> void:
+	active_slot = i if slot_used(i) else -1
+	if active_slot >= 0:
+		saves[active_slot]["last_played"] = Time.get_datetime_string_from_system(false, true)
+	save_saves()
+
+
+func active_save() -> Dictionary:
+	return saves[active_slot] if slot_used(active_slot) else {}
+
+
+func active_name() -> String:
+	return str(active_save().get("name", "GUEST"))
 
 
 func has_progress() -> bool:
-	return not cleared.is_empty()
+	for s: Dictionary in saves:
+		if not s.is_empty():
+			return true
+	return false
 
 
-## Campaign levels the player can pick: everything cleared plus the next one.
-func unlocked_campaign() -> Array[String]:
-	var out: Array[String] = []
-	for path: String in CAMPAIGN:
-		out.append(path)
-		if not path.get_file() in cleared:
-			break
+func mark_cleared(level_id: String) -> void:
+	var s := active_save()
+	if s.is_empty():
+		return
+	if not level_id in s.cleared:
+		s.cleared.append(level_id)
+		save_saves()
+
+
+## True the first time a tip is asked for on this save (and remembers it).
+func first_time_tip(tip: String) -> bool:
+	var s := active_save()
+	var seen: Array = s.get("tips_seen", []) if not s.is_empty() else _guest_tips
+	if tip in seen:
+		return false
+	seen.append(tip)
+	if not s.is_empty():
+		s["tips_seen"] = seen
+		save_saves()
+	return true
+
+
+## Records a finished run (a ReportCard.compute dict) into the active save.
+func record_result(level_id: String, r: Dictionary) -> void:
+	var s := active_save()
+	if s.is_empty():
+		return
+	var songs: Dictionary = s.get("songs", {})
+	var st: Dictionary = songs.get(level_id, {"plays": 0, "clears": 0, "best_score": 0, "best_grade": "",
+		"best_accuracy": 0.0, "best_combo": 0, "best_dope_lines": 0, "perfects": 0, "last_played": "", "best_date": ""})
+	var now := Time.get_datetime_string_from_system(false, true)
+	st.plays = int(st.plays) + 1
+	if not r.failed:
+		st.clears = int(st.clears) + 1
+		if str(st.best_grade).is_empty() or GRADE_ORDER.find(r.grade) < GRADE_ORDER.find(st.best_grade):
+			st.best_grade = r.grade
+	if int(r.score) > int(st.best_score):
+		st.best_score = int(r.score)
+		st.best_date = now
+	st.best_accuracy = maxf(float(st.best_accuracy), float(r.accuracy))
+	st.best_combo = maxi(int(st.best_combo), int(r.max_combo))
+	st.best_dope_lines = maxi(int(st.best_dope_lines), int(r.dope_lines))
+	st.perfects = int(st.perfects) + int(r.counts.get("perfect", 0))
+	st.last_played = now
+	songs[level_id] = st
+	s["songs"] = songs
+	s["last_played"] = now
+	save_saves()
+
+
+## Every save's stats for a song: [{slot, name, stats}], best score first.
+func song_scores(level_id: String) -> Array:
+	var out: Array = []
+	for i in SLOT_COUNT:
+		var st: Dictionary = saves[i].get("songs", {}).get(level_id, {})
+		if not st.is_empty():
+			out.append({"slot": i, "name": str(saves[i].name), "stats": st})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.stats.best_score) > int(b.stats.best_score))
 	return out
 
 
@@ -163,8 +292,6 @@ func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		input_offset_ms = float(cfg.get_value("timing", "input_offset_ms", 0.0))
-		cleared.assign(cfg.get_value("progress", "cleared", []))
-		tips_seen.assign(cfg.get_value("progress", "tips_seen", []))
 		resolution = cfg.get_value("video", "resolution", resolution)
 		frame_rate = int(cfg.get_value("video", "frame_rate", frame_rate))
 		for b: String in volume:
@@ -183,8 +310,8 @@ func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS_PATH)  # keep any other sections
 	cfg.set_value("timing", "input_offset_ms", input_offset_ms)
-	cfg.set_value("progress", "cleared", cleared)
-	cfg.set_value("progress", "tips_seen", tips_seen)
+	if cfg.has_section("progress"):
+		cfg.erase_section("progress")  # progress lives in the save slots now
 	cfg.set_value("video", "fullscreen", is_fullscreen())
 	cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("video", "frame_rate", frame_rate)

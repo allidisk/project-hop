@@ -13,6 +13,9 @@ const BINDINGS := {
 	"btn_r": {"keys": [KEY_E, KEY_X], "joy": [JOY_BUTTON_RIGHT_SHOULDER]},
 	"start": {"keys": [KEY_ENTER, KEY_SPACE], "joy": [JOY_BUTTON_START]},
 	"skip": {"keys": [KEY_ESCAPE, KEY_BACKSPACE], "joy": [JOY_BUTTON_BACK]},
+	# menu extras: delete a save (X / Delete), switch save in Freeplay (Y / Tab)
+	"menu_delete": {"keys": [KEY_DELETE], "joy": [JOY_BUTTON_X]},
+	"menu_switch": {"keys": [KEY_TAB], "joy": [JOY_BUTTON_Y]},
 }
 
 

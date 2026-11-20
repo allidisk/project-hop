@@ -403,7 +403,9 @@ func _finish(failed := false) -> void:
 	_scheduled.clear()
 	_join = {}
 	hud.set_subtitle("")
-	hud.show_results(judge, failed, ReportCard.compute(judge, chart, level, failed))
+	var report := ReportCard.compute(judge, chart, level, failed)
+	Game.record_result(level.get_id(), report)
+	hud.show_results(judge, failed, report)
 	_play_results_jingle(failed)
 	_cut_to("two", 0.8)
 	_performer = null
