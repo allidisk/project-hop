@@ -383,32 +383,6 @@ func _record_tap(btn: String) -> void:
 	_fx_pb.play_stream(_blips[btn])
 
 
-# --- Clips ------------------------------------------------------------------------
-
-func auto_assign() -> void:
-	var names := Studio.instance.clip_names()
-	if names.is_empty():
-		Studio.instance.set_status("No clips yet — add them on the Song tab.", true)
-		return
-	Studio.instance.snapshot()
-	timeline.sort_all()
-	var i := 0
-	var total := 0
-	for p: Dictionary in _proj().chart.phrases:
-		for n: Dictionary in p.response:
-			total += 1
-			n["clip"] = names[i] if i < names.size() else ""
-			i += 1
-	var msg := "Assigned %d clips in order." % mini(total, names.size())
-	if total > names.size():
-		msg += " %d player notes have no clip left." % (total - names.size())
-	elif names.size() > total:
-		msg += " %d clips are left over (use them for freestyle?)." % (names.size() - total)
-	Studio.instance.set_status(msg)
-	timeline.queue_redraw()
-	_build_inspector()
-
-
 # --- Inspector ------------------------------------------------------------------------
 
 func _changed() -> void:

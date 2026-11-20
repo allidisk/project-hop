@@ -16,7 +16,6 @@ const WINDOW_GREAT := 0.09
 const WINDOW_OK := 0.14
 const MISS_AFTER := 0.18
 const FREESTYLE_WINDOW := 0.06     ## on-beat freestyle: within this of an 8th note
-const FREESTYLE_WINDOW_16 := 0.04  ## ...or within this of a 16th note
 const EARLY_WINDOW := 0.11         ## the earliest a press can claim a chart note
 const MASH_PENALTY := 0.05         ## accuracy lost per off-beat freestyle press
 const MASH_PENALTY_MAX := 0.15     ## ...but never more than this per line
