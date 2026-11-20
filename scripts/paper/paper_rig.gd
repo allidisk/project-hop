@@ -33,6 +33,10 @@ var poses: Dictionary = {}
 var energy := 0.6
 ## Whole-body turn in degrees (e.g. toward the other character).
 var look_yaw := 0.0
+## Yaw (degrees) that faces the camera, and how far the whole doll may turn
+## away from it, so the paper never goes edge-on (stage keeps face_yaw updated).
+var face_yaw := 0.0
+var max_turn := 35.0
 
 ## Front-facing art (drawn toward the camera) never mirrors; it spins instead.
 var front_facing := false
@@ -315,6 +319,7 @@ func _process(delta: float) -> void:
 	var body_target := Vector3(hit * 5.0 * e, look_yaw + sin(ph * 0.5) * 10.0 * e, sin(ph) * 5.0 * e)
 	if posing and _pose.has("puppet"):
 		body_target += spec(_pose["puppet"]).rot * pose_gain
+	body_target.y = clampf(body_target.y, face_yaw - max_turn, face_yaw + max_turn)
 	var body_rot := _spring(_body, "rot", "vrot", body_target, dt)
 	visual.rotation_degrees = body_rot + Vector3(0.0, _spin, 0.0)
 

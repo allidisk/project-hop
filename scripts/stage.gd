@@ -142,6 +142,7 @@ static func _yaw_to(rig: Node3D, target: Vector3) -> float:
 func _aim_characters() -> void:
 	for rig: PaperRig in [teacher, player]:
 		var other: PaperRig = player if rig == teacher else teacher
+		rig.face_yaw = _yaw_to(rig, _cam.global_position)  # keeps the paper from going edge-on
 		if rig == _performer:
 			rig.look_yaw = clampf(_yaw_to(rig, _cam.global_position), -55.0, 55.0) * 0.85
 		elif _performer == null:
