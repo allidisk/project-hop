@@ -210,7 +210,12 @@ func _portrait(id: String, side := "") -> Portrait:
 		if t:
 			tex[emotion] = t
 	var p := Portrait.new()
-	p.setup(id, tex, side if not side.is_empty() else str(def.get("side", "left")), bool(def.get("flip_on_right", true)))
+	var on_side := side if not side.is_empty() else str(def.get("side", "left"))
+	var rig_id := str(def.get("rig", ""))
+	if portraits.is_empty() and RigBuilder.exists(rig_id):
+		p.setup_rig(id, rig_id, on_side)  # no drawn portraits yet: use the live rig
+	else:
+		p.setup(id, tex, on_side, bool(def.get("flip_on_right", true)))
 	_portrait_layer.add_child(p)
 	_portraits[id] = p
 
@@ -358,6 +363,7 @@ func _speak_char(idx: int) -> void:
 			ap.pitch_scale = pitch
 			ap.play()
 			_portraits[_speaker].talk()
+			_portraits[_speaker].say_vowel(v)
 		_letters += 1
 	var at_break := idx + 1 >= _parsed.length() or _parsed[idx + 1] == " " or _parsed[idx + 1] == "\n"
 	if at_break:

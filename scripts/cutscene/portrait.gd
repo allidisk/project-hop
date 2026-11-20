@@ -30,7 +30,8 @@ func setup(id: String, tex: Dictionary, on_side: String, flip_on_right := true) 
 	art.flip_h = side == "right" and flip_on_right
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
-	set_emotion("neutral")
+	if not rig:
+		set_emotion("neutral")
 	position = _offscreen_pos()
 	visible = false
 
@@ -44,7 +45,81 @@ func _offscreen_pos() -> Vector2:
 
 
 func set_emotion(emotion: String) -> void:
+	if rig:
+		_rig_emotion(emotion)
+		return
 	art.texture = textures.get(emotion, textures.get("neutral"))
+
+
+# --- Live rig portraits ------------------------------------------------------------
+# When a character has a sliced rig but no drawn portraits, the portrait is a
+# small 3D view of the rig itself (chest up): it idles, blinks, changes face
+# with the emotion and lip-syncs each voice blip.
+
+## Emotion -> [face, pose]. Faces fall back to "neutral" if a rig lacks one.
+const RIG_EMOTIONS := {
+	"neutral": ["neutral", ""],
+	"happy": ["e", "north"],
+	"surprised": ["o", "north"],
+	"sad": ["frown", "miss"],
+	"angry": ["frown", "south"],
+}
+
+var rig: PaperRig
+var _vp: SubViewport
+
+
+func setup_rig(id: String, rig_id: String, on_side: String) -> void:
+	_vp = SubViewport.new()
+	_vp.size = Vector2i(SIZE)
+	_vp.transparent_bg = true
+	_vp.own_world_3d = true
+	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_vp)
+	rig = RigBuilder.build(rig_id, "PortraitRig")
+	rig.energy = 0.35
+	_vp.add_child(rig)
+	var cam := Camera3D.new()
+	_vp.add_child(cam)
+	# Frame the head and shoulders, whatever the rig's size (the rig isn't in
+	# the tree yet, so walk its transforms by hand).
+	var head := rig.find_child("head", true, false) as Node3D
+	var head_pos := Vector3(0, 2.0, 0)
+	if head:
+		var xf := Transform3D.IDENTITY
+		var n: Node = head
+		while n and n != rig:
+			if n is Node3D:
+				xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		head_pos = xf.origin
+	# top = the head art's top edge (hair, hats, lids...), bottom = the shoulders
+	var above := 1.0
+	if head is PaperPart and (head as PaperPart).texture:
+		var hp := head as PaperPart
+		above = hp.pivot_px.y * hp.pixel_size
+	var top := head_pos.y + above + 0.12
+	var bottom := head_pos.y - above * 0.75
+	cam.fov = 34.0
+	var dist := (top - bottom) / (2.0 * tan(deg_to_rad(cam.fov * 0.5)))
+	var look := Vector3(head_pos.x, (top + bottom) * 0.5, head_pos.z)
+	cam.look_at_from_position(look + Vector3(0, 0, dist), look)
+	setup(id, {}, on_side, false)
+	art.texture = _vp.get_texture()
+
+
+func _rig_emotion(emotion: String) -> void:
+	var e: Array = RIG_EMOTIONS.get(emotion, RIG_EMOTIONS.neutral)
+	var face: String = e[0] if rig.faces.has(e[0]) else "neutral"
+	rig.set_mood(face)
+	if not str(e[1]).is_empty():
+		rig.pose(e[1])
+
+
+## Lip-sync one voice blip.
+func say_vowel(v: String) -> void:
+	if rig and not v.is_empty():
+		rig.sing(0.11, v)
 
 
 func enter() -> void:
