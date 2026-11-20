@@ -403,7 +403,7 @@ func _finish(failed := false) -> void:
 	_scheduled.clear()
 	_join = {}
 	hud.set_subtitle("")
-	hud.show_results(judge, failed)
+	hud.show_results(judge, failed, ReportCard.compute(judge, chart, level, failed))
 	_cut_to("two", 0.8)
 	_performer = null
 	if failed:
