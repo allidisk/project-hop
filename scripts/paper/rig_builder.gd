@@ -54,7 +54,7 @@ static func build(rig_id: String, node_name := "") -> PaperRig:
 			var p := PaperPart.new()
 			p.name = pname
 			p.pixel_size = ps
-			p.layer = int(pd.get("layer", 0))
+			p.layer = float(pd.get("layer", 0))
 			p.pivot_px = Vector2(pd.pivot[0], pd.pivot[1])
 			p.texture = AssetLoader.texture(base.path_join(str(pd.texture)))
 			if pd.has("back"):

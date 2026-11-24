@@ -91,16 +91,18 @@ const ACTIONS := {
 ## upright (top of the tool at the top of the image). "grip" = the pixel
 ## where the hand holds it; "height" = how tall it is in the world (metres);
 ## "follow" 1 = swings with the arm, 0 = stays upright (bottles, books);
-## "rot" = extra tilt in degrees.
+## "rot" = extra tilt in degrees; "ground" keeps it out of the floor when the
+## hand gets low: "stand" leans it so the base rests on the floor, "squash"
+## sets it down and squashes it.
 const TOOLS := {
-	"broom": {"size": [90, 430], "grip": [45, 130], "height": 1.65, "follow": 0.45, "rot": 0.0},
-	"mop": {"size": [110, 430], "grip": [55, 130], "height": 1.65, "follow": 0.45, "rot": 0.0},
-	"rag": {"size": [130, 100], "grip": [65, 40], "height": 0.34, "follow": 0.6, "rot": 0.0},
+	"broom": {"size": [90, 430], "grip": [45, 130], "height": 1.4, "follow": 0.45, "rot": 0.0, "ground": "stand"},
+	"mop": {"size": [110, 430], "grip": [55, 130], "height": 1.4, "follow": 0.45, "rot": 0.0, "ground": "stand"},
+	"rag": {"size": [130, 100], "grip": [65, 40], "height": 0.34, "follow": 0.3, "rot": 0.0},
 	"towel": {"size": [130, 190], "grip": [65, 18], "height": 0.6, "follow": 0.25, "rot": 0.0},
-	"spray_bottle": {"size": [140, 230], "grip": [60, 120], "height": 0.5, "follow": 0.0, "rot": 0.0},
-	"trash_bag": {"size": [210, 240], "grip": [105, 22], "height": 0.72, "follow": 0.2, "rot": 0.0},
+	"spray_bottle": {"size": [140, 230], "grip": [60, 104], "height": 0.5, "follow": 0.0, "rot": 0.0},
+	"trash_bag": {"size": [210, 240], "grip": [105, 40], "height": 0.72, "follow": 0.2, "rot": 0.0, "ground": "squash"},
 	"book": {"size": [150, 190], "grip": [75, 160], "height": 0.44, "follow": 0.0, "rot": -8.0},
-	"buffer": {"size": [260, 440], "grip": [130, 40], "height": 1.45, "follow": 0.35, "rot": 0.0},
+	"buffer": {"size": [260, 440], "grip": [130, 58], "height": 1.45, "follow": 0.35, "rot": 0.0, "ground": "stand"},
 }
 
 const TOOLS_DIR := "res://assets/sprites/props/tools"

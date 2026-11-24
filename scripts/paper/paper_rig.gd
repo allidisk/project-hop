@@ -75,6 +75,7 @@ var _tool_name := ""
 var _tool_info := {}
 var _tool_left := 0.0
 var _tool_pop := 0.0
+var _tool_bottom := 0.0  # art pixel row of the tool's lowest opaque point
 
 
 func _ready() -> void:
@@ -365,9 +366,11 @@ func hold(tool_name: String, secs := 2.2) -> void:
 	var grip := Vector2(info.grip[0], info.grip[1]) / sz
 	p.pivot_px = grip * Vector2(tex.get_width(), tex.get_height())
 	p.pixel_size = float(info.height) / tex.get_height()
-	p.layer = 6
+	# in front of the arms and body, but behind the head so handles never cross the face
+	p.layer = (parts["head"] as PaperPart).layer - 0.5 if parts.has("head") else 6.0
 	add_child(p)
 	_tool_part = p
+	_tool_bottom = _art_bottom(tex)
 	_tool_name = tool_name
 	_tool_info = info
 	_tool_pop = 0.0
@@ -392,7 +395,65 @@ func _update_tool(delta: float) -> void:
 	# pop in with an overshoot, shrink away when put down
 	var s := _tool_pop
 	var pop := s * (1.0 + 0.35 * sin(s * PI)) if _tool_left > 0.0 else s
-	_tool_part.global_transform = Transform3D(b.scaled(Vector3.ONE * maxf(pop, 0.01)), xf.origin)
+	var placed := _keep_above_floor(b, xf.origin, maxf(pop, 0.01))
+	_tool_part.global_transform = Transform3D(placed.basis.scaled(Vector3.ONE * maxf(pop, 0.01)), placed.origin)
+
+
+## Keeps floor tools out of the floor when the hand gets low. "stand" tools
+## (broom, mop, buffer) first slide up through the hand, the way a pole slips
+## through your grip, then lean about the hand if that isn't enough, so the
+## base rests on the floor. "squash" tools (the trash bag) squash a little and
+## then sit on the floor.
+func _keep_above_floor(b: Basis, grip: Vector3, pop: float) -> Transform3D:
+	var mode := str(_tool_info.get("ground", ""))
+	if mode.is_empty() or _tool_part == null:
+		return Transform3D(b, grip)
+	var reach := (_tool_bottom - _tool_part.pivot_px.y) * _tool_part.pixel_size * pop
+	if reach <= 0.0:
+		return Transform3D(b, grip)
+	var floor_y := global_position.y + 0.01
+	var u := b.y.normalized()
+	var d := floor_y - (grip.y - u.y * reach)  # how far the base sinks into the floor
+	if d <= 0.0:
+		return Transform3D(b, grip)
+	if mode == "squash":
+		var k := clampf(1.0 - d / reach, 0.7, 1.0)
+		var sunk := maxf(0.0, floor_y - (grip.y - u.y * reach * k))
+		return Transform3D(Basis(b.x / sqrt(k), b.y * k, b.z), grip + Vector3.UP * sunk)
+	var s := minf(d / u.y, reach * 0.55) if u.y > 0.2 else 0.0
+	var r2 := reach - s
+	if grip.y - u.y * r2 >= floor_y - 0.001:
+		return Transform3D(b, grip + u * s)
+	# still low: lean it about the hand, within the paper's own plane
+	var n := b.z.normalized()
+	var down := -u
+	var side := n.cross(down)
+	var R := Vector2(down.y, side.y).length()
+	if R < 0.05:
+		return Transform3D(b, grip + u * s)
+	var want := clampf(-maxf(grip.y - floor_y, 0.02) / r2 / R, -1.0, 1.0)
+	var phi := atan2(side.y, down.y)
+	var t1 := wrapf(phi + acos(want), -PI, PI)
+	var t2 := wrapf(phi - acos(want), -PI, PI)
+	var lean := Basis(n, t1 if absf(t1) < absf(t2) else t2)
+	return Transform3D(lean * b, grip + lean * (u * s))
+
+
+## Lowest opaque pixel row of a tool's art (so the floor check ignores padding).
+static var _bottoms := {}
+static func _art_bottom(tex: Texture2D) -> float:
+	var key := tex.resource_path
+	if _bottoms.has(key):
+		return _bottoms[key]
+	var img := tex.get_image()
+	var y := float(tex.get_height())
+	if img:
+		if img.is_compressed():
+			img.decompress()
+		var r := img.get_used_rect()
+		y = float(r.end.y) * tex.get_height() / maxf(1.0, img.get_height())
+	_bottoms[key] = y
+	return y
 
 # --- Face ---------------------------------------------------------------------------
 

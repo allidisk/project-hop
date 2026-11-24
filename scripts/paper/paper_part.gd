@@ -26,7 +26,7 @@ const BIG_AABB := AABB(Vector3(-4, -4, -4), Vector3(8, 8, 8))
 		pivot_px = v
 		_rebuild()
 ## Stacking order inside the rig. Higher = in front.
-@export var layer := 0:
+@export var layer := 0.0:
 	set(v):
 		layer = v
 		_apply()
