@@ -195,6 +195,9 @@ func _build_ui() -> void:
 	_logo.pivot_offset = Vector2(960, 110)
 	root.add_child(_logo)
 
+	if Game.DEMO:
+		_add_demo_labels(root)
+
 	for i in OPTIONS.size():
 		var card := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
@@ -352,3 +355,29 @@ func _process(delta: float) -> void:
 	(_glow.material_override as StandardMaterial3D).albedo_color.a = 0.25 + 0.15 * hit
 	_cam.position.x = sin(b * PI * 0.125) * 0.25
 	_cam.look_at(Vector3(0, 1.45, 0))
+
+
+## Demo build: a "working title" tag under the logo and a tilted EARLY ACCESS
+## DEMO sticker on its corner.
+func _add_demo_labels(root: Control) -> void:
+	var tag := Label.new()
+	tag.text = "(working title)"
+	tag.add_theme_font_size_override("font_size", 30)
+	tag.add_theme_color_override("font_color", PAPER)
+	tag.add_theme_color_override("font_outline_color", INK)
+	tag.add_theme_constant_override("outline_size", 8)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.size = Vector2(1920, 40)
+	tag.position = Vector2(0, 222)
+	root.add_child(tag)
+	var sticker := PaperUI.card(Color("ff6b8a"), 6, 14, Vector4(22, 4, 22, 8))
+	var l := PaperUI.label("EARLY ACCESS DEMO", 34, PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	l.add_theme_color_override("font_outline_color", INK)
+	l.add_theme_constant_override("outline_size", 8)
+	sticker.add_child(l)
+	root.add_child(sticker)
+	sticker.reset_size()
+	sticker.size = sticker.get_combined_minimum_size()
+	sticker.pivot_offset = sticker.size * 0.5
+	sticker.position = Vector2(1330, 170)
+	sticker.rotation_degrees = -8.0

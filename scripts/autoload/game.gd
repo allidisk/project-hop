@@ -12,6 +12,16 @@ const OPTIONS_SCENE := "res://scenes/options.tscn"
 const STAGE_SCENE := "res://scenes/stage.tscn"
 const CUTSCENE_SCENE := "res://scenes/cutscene.tscn"
 const CALIBRATION_SCENE := "res://scenes/calibration.tscn"
+const DEMO_NOTICE_SCENE := "res://scenes/demo_notice.tscn"
+const DEMO_THANKS_SCENE := "res://scenes/demo_thanks.tscn"
+
+## Early access demo build: shows the disclaimer at launch, the demo labels
+## on the title screen, a small watermark on every screen, and a thank-you
+## card after the story song. Set false for the full game.
+const DEMO := true
+const VERSION := "0.1"
+const WORKING_TITLE := "Project Hop"
+const DEMO_LABEL := "Early Access Demo v" + VERSION
 
 ## The story, in order. NEW starts the first; clearing one unlocks the next.
 const CAMPAIGN := ["res://levels/overnight"]
@@ -46,6 +56,10 @@ func _ready() -> void:
 	add_child(_music)
 	_wipe = PaperWipe.new()
 	add_child(_wipe)
+	if DEMO:
+		_add_watermark()
+		if not _is_tool_run():
+			DisplayServer.window_set_title("%s (working title) - %s" % [WORKING_TITLE, DEMO_LABEL])
 
 
 ## Music (song stems, vocals, menu music) and Effects (hit sounds, UI blips,
@@ -112,6 +126,10 @@ func advance() -> void:
 			if nl:
 				play_level(nl, "story")
 				return
+		# end of the demo's story: say thanks (only after a clear)
+		if DEMO and i == CAMPAIGN.size() - 1 and level.get_id() in active_save().get("cleared", []):
+			goto(DEMO_THANKS_SCENE)
+			return
 		goto(MENU_SCENE)
 		return
 	var step: Array = _queue.pop_front()
@@ -423,3 +441,22 @@ func menu_beat() -> float:
 	_music_last = pos
 	var t := _music_loops * _music.stream.get_length() + pos + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 	return (t - MENU_MUSIC_FIRST_BEAT) * MENU_MUSIC_BPM / 60.0
+
+
+## A small, always-on corner note so screenshots and videos of the demo carry
+## the disclaimer too.
+func _add_watermark() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 90  # above the HUD and pause menu, under the paper wipe
+	add_child(layer)
+	var l := Label.new()
+	l.text = "EARLY DEMO v%s  ·  not final" % VERSION
+	l.add_theme_font_size_override("font_size", 20)
+	l.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
+	l.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.05, 0.6))
+	l.add_theme_constant_override("outline_size", 6)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.size = Vector2(900, 32)
+	l.position = Vector2(1920 - 900 - 22, 1080 - 32 - 12)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(l)
