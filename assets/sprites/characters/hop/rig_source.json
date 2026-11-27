@@ -354,6 +354,7 @@
 		"o_blink": "oblink.png",
 		"u": "u.png",
 		"u_blink": "ublink.png",
+		"startled": "startled.png",
 		"blank": "base.png"
 	},
 	"poses": {

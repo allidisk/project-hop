@@ -506,6 +506,10 @@ func voice(level: float, delta: float) -> void:
 		_voice_min = level
 
 
+## Faces that hold still instead of lip-syncing (their own mouth stays on).
+const LOCKED_FACES: Array[String] = ["startled"]
+
+
 ## "neutral" or "frown" (or any face name). With hold > 0, reverts afterwards.
 func set_mood(m: String, hold := 0.0) -> void:
 	if hold > 0.0:
@@ -539,8 +543,15 @@ func _update_face(delta: float) -> void:
 			shape = ""
 	if shape.is_empty() and _mouth_plan.is_empty():
 		shape = _voice_shape
-	var key := shape if not shape.is_empty() else mood
-	var tex: Texture2D = faces.get(key + "_blink") if _blink_left > 0.0 else null
+	if mood in LOCKED_FACES:
+		shape = ""  # its eyes are the point; the vowel mouths would swap them out
+	# A "<face>_blink" mood is drowsy: eyes stay shut (mouth still lip-syncs)
+	# and the normal blink becomes a brief flutter open.
+	var drowsy := mood.ends_with("_blink")
+	var face := mood.trim_suffix("_blink") if drowsy else mood
+	var shut := (_blink_left <= 0.0) if drowsy else (_blink_left > 0.0)
+	var key := shape if not shape.is_empty() else face
+	var tex: Texture2D = faces.get(key + "_blink") if shut else null
 	if tex == null:
-		tex = faces.get(key, faces.get(mood, faces.get("neutral")))
+		tex = faces.get(key, faces.get(face, faces.get("neutral")))
 	face_part.set_front_texture(tex)

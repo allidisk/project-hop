@@ -56,12 +56,14 @@ func set_emotion(emotion: String) -> void:
 # small 3D view of the rig itself (chest up): it idles, blinks, changes face
 # with the emotion and lip-syncs each voice blip.
 
-## Emotion -> [face, pose]. Faces fall back to "neutral" if a rig lacks one.
+## Emotion -> [face, pose]. A face may be "first|fallback"; anything the rig
+## lacks falls back to "neutral".
 const RIG_EMOTIONS := {
 	"neutral": ["neutral", ""],
 	"happy": ["e", "north"],
-	"surprised": ["o", "north"],
+	"surprised": ["startled|o", "north"],
 	"sad": ["frown", "miss"],
+	"sleepy": ["neutral_blink", "miss"],
 	"angry": ["frown", "south"],
 }
 
@@ -110,7 +112,11 @@ func setup_rig(id: String, rig_id: String, on_side: String) -> void:
 
 func _rig_emotion(emotion: String) -> void:
 	var e: Array = RIG_EMOTIONS.get(emotion, RIG_EMOTIONS.neutral)
-	var face: String = e[0] if rig.faces.has(e[0]) else "neutral"
+	var face := "neutral"
+	for f: String in str(e[0]).split("|"):
+		if rig.faces.has(f):
+			face = f
+			break
 	rig.set_mood(face)
 	if not str(e[1]).is_empty():
 		rig.pose(e[1])

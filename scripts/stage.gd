@@ -697,7 +697,7 @@ func _on_phrase_finished(_acc: float, old_rank: int, new_rank: int) -> void:
 	if new_rank > old_rank:
 		player.spin()
 	elif new_rank < old_rank:
-		player.set_mood("frown", 1.5)
+		player.set_mood("startled" if player.faces.has("startled") else "frown", 1.5)
 	if new_rank != old_rank:
 		hud.flash_center(("RANK UP!  " if new_rank > old_rank else "RANK DOWN  ") + Judge.RANK_NAMES[new_rank],
 			Judge.RANK_COLORS[new_rank])

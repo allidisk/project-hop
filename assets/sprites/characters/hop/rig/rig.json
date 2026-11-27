@@ -15,6 +15,7 @@
 		"neutral_blink": "head_neutral_blink.png",
 		"o": "head_o.png",
 		"o_blink": "head_o_blink.png",
+		"startled": "head_startled.png",
 		"u": "head_u.png",
 		"u_blink": "head_u_blink.png"
 	},
@@ -22,7 +23,7 @@
 	"parts": {
 		"arm_l": {
 			"back": "back_arm_l.png",
-			"layer": 3.0,
+			"layer": 3,
 			"parent": "torso",
 			"pivot": [
 				284.0,
@@ -45,7 +46,7 @@
 		},
 		"arm_r": {
 			"back": "back_arm_r.png",
-			"layer": 3.0,
+			"layer": 3,
 			"parent": "torso",
 			"pivot": [
 				23.0,
@@ -68,7 +69,7 @@
 		},
 		"head": {
 			"back": "back_head.png",
-			"layer": 5.0,
+			"layer": 5,
 			"parent": "torso",
 			"pivot": [
 				294.0,
@@ -85,7 +86,7 @@
 		},
 		"leg_l": {
 			"back": "back_leg_l.png",
-			"layer": 0.0,
+			"layer": 0,
 			"parent": "",
 			"pivot": [
 				152.0,
@@ -102,7 +103,7 @@
 		},
 		"leg_r": {
 			"back": "back_leg_r.png",
-			"layer": 1.0,
+			"layer": 1,
 			"parent": "",
 			"pivot": [
 				113.0,
@@ -119,7 +120,7 @@
 		},
 		"torso": {
 			"back": "back_torso.png",
-			"layer": 2.0,
+			"layer": 2,
 			"parent": "",
 			"pivot": [
 				178.0,
@@ -170,6 +171,13 @@
 					0.96
 				]
 			},
+			"puppet": {
+				"rot": [
+					0.0,
+					-8.1,
+					0.0
+				]
+			},
 			"torso": {
 				"bend": -10.0,
 				"rot": [
@@ -180,13 +188,6 @@
 				"scale": [
 					1.1,
 					0.94
-				]
-			},
-			"puppet": {
-				"rot": [
-					0.0,
-					-8.1,
-					0.0
 				]
 			}
 		},
@@ -215,6 +216,13 @@
 					1.1
 				]
 			},
+			"puppet": {
+				"rot": [
+					0.0,
+					9.9,
+					0.0
+				]
+			},
 			"torso": {
 				"rot": [
 					0.0,
@@ -224,13 +232,6 @@
 				"scale": [
 					0.95,
 					1.06
-				]
-			},
-			"puppet": {
-				"rot": [
-					0.0,
-					9.9,
-					0.0
 				]
 			}
 		},
@@ -373,6 +374,13 @@
 					1.1
 				]
 			},
+			"puppet": {
+				"rot": [
+					0.0,
+					-9.9,
+					0.0
+				]
+			},
 			"torso": {
 				"rot": [
 					0.0,
@@ -382,13 +390,6 @@
 				"scale": [
 					0.95,
 					1.06
-				]
-			},
-			"puppet": {
-				"rot": [
-					0.0,
-					-9.9,
-					0.0
 				]
 			}
 		},
@@ -454,6 +455,13 @@
 					0.82
 				]
 			},
+			"puppet": {
+				"rot": [
+					8.0,
+					0.0,
+					0.0
+				]
+			},
 			"torso": {
 				"curl": 18.0,
 				"rot": [
@@ -464,13 +472,6 @@
 				"scale": [
 					1.16,
 					0.84
-				]
-			},
-			"puppet": {
-				"rot": [
-					8.0,
-					0.0,
-					0.0
 				]
 			}
 		},
@@ -507,6 +508,13 @@
 					0.96
 				]
 			},
+			"puppet": {
+				"rot": [
+					0.0,
+					8.1,
+					0.0
+				]
+			},
 			"torso": {
 				"bend": 10.0,
 				"rot": [
@@ -517,13 +525,6 @@
 				"scale": [
 					1.1,
 					0.94
-				]
-			},
-			"puppet": {
-				"rot": [
-					0.0,
-					8.1,
-					0.0
 				]
 			}
 		}

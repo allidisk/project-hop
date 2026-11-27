@@ -13,7 +13,7 @@ const BUTTON_NAMES := {
 	"north": "North (Y / △ / W)", "east": "East (B / ○ / D)", "south": "South (A / ✕ / S)",
 	"west": "West (X / □ / A)", "l": "L shoulder (Q)", "r": "R shoulder (E)",
 }
-const EMOTIONS: Array[String] = ["neutral", "happy", "surprised", "sad"]
+const EMOTIONS: Array[String] = ["neutral", "happy", "surprised", "sad", "sleepy"]
 const VOWELS: Array[String] = ["a", "e", "i", "o", "u"]
 static var PROJECT_FILTER := PackedStringArray(["*.hopstudio ; Hop Studio project"])
 static var ZIP_FILTER := PackedStringArray(["*.zip ; Level package"])
