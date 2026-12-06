@@ -445,10 +445,20 @@ func menu_beat() -> float:
 
 ## A small, always-on corner note so screenshots and videos of the demo carry
 ## the disclaimer too.
+var _watermark: CanvasLayer
+
+
+## Hide the demo watermark (e.g. over the studio splashes); no-op outside the demo.
+func show_watermark(on: bool) -> void:
+	if _watermark:
+		_watermark.visible = on
+
+
 func _add_watermark() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 90  # above the HUD and pause menu, under the paper wipe
 	add_child(layer)
+	_watermark = layer
 	var l := Label.new()
 	l.text = "EARLY DEMO v%s  ·  not final" % VERSION
 	l.add_theme_font_size_override("font_size", 20)
