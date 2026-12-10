@@ -37,7 +37,9 @@ const POINT := {
 var sel := 0
 var hop: PaperRig
 var _cam: Camera3D
-var _logo: Label
+var _logo: Node3D
+const LOGO_HEIGHT := 1.75  # metres; ~400 px tall on screen
+const LOGO_POS := Vector3(0, 2.76, 0.0)  # between the stars and Hop (z 0.3)
 var _cards: Array[PanelContainer] = []
 var _labels: Array[Label] = []
 var _help: Label
@@ -101,10 +103,43 @@ func _build_world() -> void:
 		star.rotation_degrees.z = randf_range(-30, 30)
 		_confetti.append(star)
 
+	_logo = _make_logo()
+
 	hop = RigBuilder.build("hop", "Hop") if RigBuilder.exists("hop") else PlaceholderArt.build_rig("Hop", Color("4fa3e8"), Color("f2c08a"))
 	hop.position = Vector3(0, 0, 0.3)
 	hop.pose_hold = 0.48
 	add_child(hop)
+
+
+## The drawn logo as a paper cutout in the scene, so Hop dances in front of it.
+## Falls back to a text card if the art is missing.
+func _make_logo() -> Node3D:
+	var holder := Node3D.new()
+	holder.position = LOGO_POS
+	add_child(holder)
+	var img: Image
+	if ResourceLoader.exists(PaperUI.LOGO):
+		var full := (load(PaperUI.LOGO) as Texture2D).get_image()
+		img = full.get_region(full.get_used_rect())
+	else:
+		img = PlaceholderArt.card(1200, 300, HILITE, 0.2, 6.0, 6.0)
+	var px := LOGO_HEIGHT / img.get_height()
+	# A soft shadow card just behind it, then the logo.
+	var shadow := img.duplicate() as Image
+	for y in shadow.get_height():
+		for x in shadow.get_width():
+			var a := shadow.get_pixel(x, y).a
+			shadow.set_pixel(x, y, Color(0.1, 0.07, 0.05, a * 0.55))
+	var parts: Array[PaperPart] = []
+	for im: Image in [shadow, img]:
+		var p := PaperPart.new()
+		p.texture = PlaceholderArt.tex(im)
+		p.pixel_size = px
+		p.pivot_px = Vector2(im.get_width(), im.get_height()) * 0.5
+		holder.add_child(p)
+		parts.append(p)
+	parts[0].position = Vector3(0.06, -0.07, -0.02)
+	return holder
 
 
 func _flat(img: Image, pos: Vector3, px: float, pivot: Vector2) -> PaperPart:
@@ -180,20 +215,6 @@ func _build_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(root)
 
-	_logo = Label.new()
-	_logo.text = Game.TITLE.to_upper()
-	_logo.add_theme_color_override("font_color", HILITE)
-	_logo.add_theme_color_override("font_outline_color", INK)
-	_logo.add_theme_constant_override("outline_size", 34)
-	_logo.add_theme_color_override("font_shadow_color", Color(INK, 0.6))
-	_logo.add_theme_constant_override("shadow_offset_x", 10)
-	_logo.add_theme_constant_override("shadow_offset_y", 12)
-	_logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_logo.size = Vector2(1920, 220)
-	_logo.position = Vector2(0, 40)
-	_logo.pivot_offset = Vector2(960, 110)
-	root.add_child(_logo)
-	_logo.add_theme_font_size_override("font_size", PaperUI.fit_size(_logo, _logo.text, 150, 1520, 34))
 
 	if Game.DEMO:
 		_add_demo_labels(root)
@@ -334,8 +355,8 @@ func _process(delta: float) -> void:
 			var s: Dictionary = SLOTS[sel]
 			hop.pose_dict(POINT["%s_%s" % [s.side, "high" if s.high else "low"]])
 	var hit := pow(1.0 - fposmod(b, 1.0), 3.0)
-	_logo.scale = Vector2.ONE * (1.0 + 0.045 * hit)
-	_logo.rotation_degrees = sin(b * PI * 0.5) * 2.0
+	_logo.scale = Vector3.ONE * (1.0 + 0.045 * hit)
+	_logo.rotation_degrees.z = sin(b * PI * 0.5) * 2.0
 	for k in _cards.size():
 		var c := _cards[k]
 		if k == sel:
@@ -368,5 +389,5 @@ func _add_demo_labels(root: Control) -> void:
 	sticker.reset_size()
 	sticker.size = sticker.get_combined_minimum_size()
 	sticker.pivot_offset = sticker.size * 0.5
-	sticker.position = Vector2(1250, 238)
-	sticker.rotation_degrees = -5.0
+	sticker.position = Vector2(1215, 120)
+	sticker.rotation_degrees = -8.0

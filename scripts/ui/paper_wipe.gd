@@ -74,18 +74,10 @@ func _build_sheet() -> void:
 	outline.default_color = INK
 	outline.joint_mode = Line2D.LINE_JOINT_ROUND
 	_sheet.add_child(outline)
-	var logo := Label.new()
-	logo.text = Game.TITLE.to_upper()
-	logo.add_theme_color_override("font_color", STRIPE)
-	logo.add_theme_color_override("font_outline_color", INK)
-	logo.add_theme_constant_override("outline_size", 26)
-	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	logo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	logo.size = Vector2(W, H)
+	var logo := PaperUI.logo(520.0)
+	logo.position = (Vector2(W, H) - logo.size) * 0.5 + Vector2(130, 0)  # centred right of the margin line
 	logo.rotation_degrees = -4.0
-	logo.pivot_offset = Vector2(W, H) * 0.5
 	_sheet.add_child(logo)
-	logo.add_theme_font_size_override("font_size", PaperUI.fit_size(logo, logo.text, 120, W - 360, 26))
 
 
 ## Wipe to a scene file (or reload the current one when scene is "").

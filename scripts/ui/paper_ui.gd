@@ -43,13 +43,41 @@ static func label(text: String, size: int, col := INK, align := HORIZONTAL_ALIGN
 	return l
 
 
-## The largest font size, up to `size`, at which `text` fits in `width` px
-## (outline included).
-static func fit_size(l: Label, text: String, size: int, width: float, outline := 0) -> int:
-	var font := l.get_theme_font("font")
-	while size > 24 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + outline > width:
-		size -= 2
-	return size
+const LOGO := "res://assets/sprites/ui/logo.png"
+
+
+## The game's drawn logo, cropped to the drawing and scaled to `height` px,
+## with a soft drop shadow. Pivot is its centre (for pulsing / swaying).
+## Falls back to the name in text if the art is missing.
+static func logo(height: float) -> Control:
+	var box := Control.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex := load(LOGO) as Texture2D if ResourceLoader.exists(LOGO) else null
+	if tex == null:
+		var l := title(Game.TITLE.to_upper(), int(height * 0.4))
+		l.size = Vector2(1600, height)
+		box.size = l.size
+		box.add_child(l)
+		box.pivot_offset = box.size * 0.5
+		return box
+	var crop := AtlasTexture.new()
+	crop.atlas = tex
+	crop.region = Rect2(tex.get_image().get_used_rect())
+	var k := height / crop.region.size.y
+	box.size = crop.region.size * k
+	for shadow in [true, false]:
+		var r := TextureRect.new()
+		r.texture = crop
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.size = box.size
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if shadow:
+			r.position = Vector2(10, 12) * k * 1.6
+			r.modulate = Color(0.1, 0.07, 0.05, 0.55)
+		box.add_child(r)
+	box.pivot_offset = box.size * 0.5
+	return box
 
 
 ## Big yellow outlined title, like the title screen's logo.
