@@ -43,6 +43,15 @@ static func label(text: String, size: int, col := INK, align := HORIZONTAL_ALIGN
 	return l
 
 
+## The largest font size, up to `size`, at which `text` fits in `width` px
+## (outline included).
+static func fit_size(l: Label, text: String, size: int, width: float, outline := 0) -> int:
+	var font := l.get_theme_font("font")
+	while size > 24 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + outline > width:
+		size -= 2
+	return size
+
+
 ## Big yellow outlined title, like the title screen's logo.
 static func title(text: String, size := 100) -> Label:
 	var l := label(text, size, HILITE, HORIZONTAL_ALIGNMENT_CENTER)

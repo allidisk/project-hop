@@ -181,8 +181,7 @@ func _build_ui() -> void:
 	ui.add_child(root)
 
 	_logo = Label.new()
-	_logo.text = "PROJECT HOP"
-	_logo.add_theme_font_size_override("font_size", 150)
+	_logo.text = Game.TITLE.to_upper()
 	_logo.add_theme_color_override("font_color", HILITE)
 	_logo.add_theme_color_override("font_outline_color", INK)
 	_logo.add_theme_constant_override("outline_size", 34)
@@ -194,6 +193,7 @@ func _build_ui() -> void:
 	_logo.position = Vector2(0, 40)
 	_logo.pivot_offset = Vector2(960, 110)
 	root.add_child(_logo)
+	_logo.add_theme_font_size_override("font_size", PaperUI.fit_size(_logo, _logo.text, 150, 1520, 34))
 
 	if Game.DEMO:
 		_add_demo_labels(root)
@@ -357,19 +357,8 @@ func _process(delta: float) -> void:
 	_cam.look_at(Vector3(0, 1.45, 0))
 
 
-## Demo build: a "working title" tag under the logo and a tilted EARLY ACCESS
-## DEMO sticker on its corner.
+## Demo build: a tilted EARLY ACCESS DEMO sticker on the logo's corner.
 func _add_demo_labels(root: Control) -> void:
-	var tag := Label.new()
-	tag.text = "(working title)"
-	tag.add_theme_font_size_override("font_size", 30)
-	tag.add_theme_color_override("font_color", PAPER)
-	tag.add_theme_color_override("font_outline_color", INK)
-	tag.add_theme_constant_override("outline_size", 8)
-	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tag.size = Vector2(1920, 40)
-	tag.position = Vector2(0, 222)
-	root.add_child(tag)
 	var sticker := PaperUI.card(Color("ff6b8a"), 6, 14, Vector4(22, 4, 22, 8))
 	var l := PaperUI.label("EARLY ACCESS DEMO", 34, PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	l.add_theme_color_override("font_outline_color", INK)
@@ -379,5 +368,5 @@ func _add_demo_labels(root: Control) -> void:
 	sticker.reset_size()
 	sticker.size = sticker.get_combined_minimum_size()
 	sticker.pivot_offset = sticker.size * 0.5
-	sticker.position = Vector2(1330, 170)
-	sticker.rotation_degrees = -8.0
+	sticker.position = Vector2(1250, 238)
+	sticker.rotation_degrees = -5.0

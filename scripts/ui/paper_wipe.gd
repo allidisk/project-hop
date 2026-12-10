@@ -75,8 +75,7 @@ func _build_sheet() -> void:
 	outline.joint_mode = Line2D.LINE_JOINT_ROUND
 	_sheet.add_child(outline)
 	var logo := Label.new()
-	logo.text = "PROJECT HOP"
-	logo.add_theme_font_size_override("font_size", 120)
+	logo.text = Game.TITLE.to_upper()
 	logo.add_theme_color_override("font_color", STRIPE)
 	logo.add_theme_color_override("font_outline_color", INK)
 	logo.add_theme_constant_override("outline_size", 26)
@@ -86,6 +85,7 @@ func _build_sheet() -> void:
 	logo.rotation_degrees = -4.0
 	logo.pivot_offset = Vector2(W, H) * 0.5
 	_sheet.add_child(logo)
+	logo.add_theme_font_size_override("font_size", PaperUI.fit_size(logo, logo.text, 120, W - 360, 26))
 
 
 ## Wipe to a scene file (or reload the current one when scene is "").

@@ -20,7 +20,7 @@ const DEMO_THANKS_SCENE := "res://scenes/demo_thanks.tscn"
 ## card after the story song. Set false for the full game.
 const DEMO := true
 const VERSION := "0.1"
-const WORKING_TITLE := "Project Hop"
+const TITLE := "Hippin' It With Hop"
 const DEMO_LABEL := "Early Access Demo v" + VERSION
 
 ## The story, in order. NEW starts the first; clearing one unlocks the next.
@@ -59,7 +59,7 @@ func _ready() -> void:
 	if DEMO:
 		_add_watermark()
 		if not _is_tool_run():
-			DisplayServer.window_set_title("%s (working title) - %s" % [WORKING_TITLE, DEMO_LABEL])
+			DisplayServer.window_set_title("%s - %s" % [TITLE, DEMO_LABEL])
 
 
 ## Music (song stems, vocals, menu music) and Effects (hit sounds, UI blips,
